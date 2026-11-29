@@ -524,6 +524,18 @@ body{background:#ffffff;}
 .mcq-list .chk.mcq-right{background:#e8f8ee;}
 .mcq-list .chk.mcq-wrong{background:#fdecec;}
 .section.mcq .analysis p{max-width:900px;}
+.mcq-why{max-width:900px;margin-top:18px;}
+.mcq-why h4{font-family:'Space Grotesk',sans-serif;font-size:14px;margin:0 0 10px;color:#0070F0;}
+.why-row{border:1px solid var(--border-soft);border-left:4px solid #d64545;border-radius:8px;padding:12px 14px;margin-bottom:10px;}
+.why-row.picked{background:#fdecec;border-color:#d64545;}
+.why-head{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:6px;}
+.why-head .mcq-letter{background:#fdecec;color:#9b1c1c;}
+.why-head .mcq-text{overflow-wrap:anywhere;}
+.why-head code,.why-row p code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--panel-2);border:1px solid var(--border-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;}
+.section.mcq .analysis .why-row p{margin:0;overflow-wrap:anywhere;}
+.why-tag{display:none;flex:none;font-size:11px;font-weight:700;color:#fff;background:#d64545;border-radius:99px;padding:2px 9px;}
+.why-row.picked .why-tag{display:inline-block;}
+@media(max-width:560px){.mcq-list .chk{flex-wrap:wrap;}.mcq-list .mcq-text{flex:1 1 calc(100% - 80px);overflow-wrap:anywhere;}.mcq-list .badge.correct,.mcq-list .badge.incorrect{margin-left:58px;}.why-head{flex-wrap:wrap;}.why-head .mcq-text{flex-basis:calc(100% - 36px);}.why-tag{margin-left:34px;}}
 .sev-chip.chip-mcq{background:#dcebfd;color:#002855;border-color:#9fcdf2;}
 /* modes */
 .ls-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:0 auto 16px;}
@@ -538,6 +550,33 @@ body{background:#ffffff;}
 .ls-mode-txt span{font-size:13px;line-height:1.45;color:#d6e4f5;}
 @media(max-width:640px){.ls-modes{grid-template-columns:1fr;}}
 
+/* jump-to-question menu */
+.jump-btn{border:1px solid rgba(255,255,255,.45);border-radius:99px;background:rgba(255,255,255,.1);padding:5px 11px;margin:-1px -2px -3px 0;cursor:pointer;font-family:'Inter',sans-serif;font-size:12.5px;color:#fff;}
+.jump-btn:hover{background:rgba(255,255,255,.22);border-color:#fff;}
+.jump-overlay{position:fixed;inset:0;background:rgba(0,10,30,.6);display:none;align-items:center;justify-content:center;z-index:400;padding:16px;}
+.jump-overlay.show{display:flex;}
+.jump-modal{width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35);font-family:'Inter',sans-serif;}
+.jump-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(180deg,#0070F0,#005fd0);color:#fff;font:700 16px 'Space Grotesk',sans-serif;}
+.jump-close{background:none;border:none;color:#fff;font-size:16px;cursor:pointer;padding:4px 8px;}
+.jump-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 18px 4px;font-size:13.5px;color:#002855;font-weight:600;}
+.jump-tools input{width:88px;padding:8px 10px;font:16px 'Inter',sans-serif;border:1px solid #9fcdf2;border-radius:8px;color:#002855;background:#fff;}
+.jump-tools button{padding:9px 18px;border:none;border-radius:8px;background:#0070F0;color:#fff;font:600 13.5px 'Inter',sans-serif;cursor:pointer;}
+.jump-error{color:#b42318;font-size:12.5px;font-weight:500;}
+.jump-legend{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px 12px;font-size:12px;color:#48505c;border-bottom:1px solid #e3e9f2;}
+.jump-legend span{display:flex;align-items:center;gap:6px;}
+.jump-legend i{width:14px;height:14px;border-radius:4px;border:1px solid #c5d3e6;box-sizing:border-box;}
+.jump-legend .k-answered{background:#b9dcff;border-color:#6fb2f5;}
+.jump-legend .k-skipped{background:#fff;}
+.jump-legend .k-flagged{background:#ffdd00;border-color:#d9b800;}
+.jump-legend .k-current{background:#fff;border:3px solid #002855;}
+.jump-body{overflow:auto;padding:4px 18px 18px;}
+.jump-body h4{margin:14px 0 8px;font:700 13px 'Space Grotesk',sans-serif;color:#002855;}
+.jump-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;}
+.jump-num{position:relative;height:42px;border:1px solid #c5d3e6;border-radius:8px;background:#fff;color:#002855;font:600 14px 'Inter',sans-serif;cursor:pointer;padding:0;}
+@media(hover:hover){.jump-num:hover{border-color:#0070F0;box-shadow:0 3px 8px rgba(0,40,85,.18);}}
+.jump-num.answered{background:#b9dcff;border-color:#6fb2f5;}
+.jump-num.flagged{background:#ffdd00;border-color:#d9b800;}
+.jump-num.current{border:3px solid #002855;font-weight:800;}
 /* exam mode: never reveal */
 body.exam-mode .actions, body.exam-mode .analysis{display:none !important;}
 #finishBtn{display:none;}
@@ -618,7 +657,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     <div class="ls-stats">
       <div class="ls-stat"><b id="pbqCount">7</b><span>PBQs</span></div>
       <div class="ls-stat" id="mcqStat"><b id="mcqCount">0</b><span>multiple choice</span></div>
-      <div class="ls-stat"><b>90</b><span>minute timer</span></div>
+      <div class="ls-stat"><b>165</b><span>minute timer</span></div>
       <div class="ls-stat"><b>Free</b><span>no sign-up</span></div>
     </div>
 
@@ -629,7 +668,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
       </button>
       <button class="ls-mode ls-mode-exam" id="beginBtn" type="button">
         <span class="ls-mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
-        <span class="ls-mode-txt"><b>Exam mode</b><span>90-minute timer, shuffled questions, no answers shown. Score at the end.</span></span>
+        <span class="ls-mode-txt"><b>Exam mode</b><span>165-minute timer. 80 random questions: 5 PBQs first, then 75 multiple choice. Score at the end.</span></span>
       </button>
     </div>
 
@@ -675,12 +714,13 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     <div class="examtop-right">
       <div class="examtop-row">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
-        <span id="examTimerText">Time Remaining 1:30:00</span>
+        <span id="examTimerText">Time Remaining 2:45:00</span>
       </div>
-      <div class="examtop-row">
+      <button class="examtop-row jump-btn" id="jumpBtn" type="button" title="Go to a question" aria-haspopup="dialog">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>
         <span id="examCounterText">1 of 6</span>
-      </div>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
     </div>
   </div>
   <div class="examflagbar">
@@ -688,6 +728,28 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"></path></svg>
       Flag for Review
     </button>
+  </div>
+</div>
+
+<div class="jump-overlay" id="jumpOverlay">
+  <div class="jump-modal" role="dialog" aria-modal="true" aria-labelledby="jumpTitle">
+    <div class="jump-head">
+      <span id="jumpTitle">Go to question</span>
+      <button class="jump-close" id="jumpClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <form class="jump-tools" id="jumpForm" novalidate>
+      <label for="jumpInput">Question number</label>
+      <input id="jumpInput" type="number" inputmode="numeric" min="1">
+      <button type="submit">Go</button>
+      <span class="jump-error" id="jumpError" role="alert"></span>
+    </form>
+    <div class="jump-legend">
+      <span><i class="k-answered"></i>Answered</span>
+      <span><i class="k-skipped"></i>Skipped</span>
+      <span><i class="k-flagged"></i>Flagged</span>
+      <span><i class="k-current"></i>Current</span>
+    </div>
+    <div class="jump-body" id="jumpBody"></div>
   </div>
 </div>
 
@@ -1957,6 +2019,100 @@ function seededShuffle(arr, seed) {
   return a;
 }
 const MCQ_POS = [1, 0, 2, 3, 3, 1, 2, 0, 2, 0, 3, 1, 3, 0, 1, 2, 2, 1, 0, 3, 1, 0, 3, 2, 1, 2, 3, 0, 0, 2, 3, 1, 2, 3, 0, 1, 2, 0, 3, 1, 3, 0, 1, 2, 1, 0, 2, 3, 3, 2, 0, 1, 3, 0, 2, 1, 1, 3, 2, 0, 2, 1, 0, 3, 1, 3, 0, 2, 2, 1, 0, 3, 1, 3, 0, 2, 3, 0, 1, 2, 3, 1, 0, 2, 3, 1, 2, 0, 3, 2, 1, 0, 1, 2, 0, 3, 2, 3, 0, 1];  /* balanced A-D positions for the correct answer */
+/* Why each wrong choice is wrong. Key = question number in MCQS (from 0), then option number in that question's "options" (from 0). */
+const MCQ_WHY = {
+0: {"0": "Authorization covers addresses, not the company. <code>10.0.1.5</code> is outside <code>10.0.0.0/24</code>, so exploiting it is unauthorized access even though the same client may own it.", "2": "Calling it compromised without testing is a false finding. You have no evidence of compromise, and it hides the fact that the host was never in scope.", "3": "Testing quietly breaks the scope agreement whether or not the exploit works. Hiding it adds a breach of ethics and removes your legal protection."},
+1: {"0": "An NDA only controls how information is kept confidential. It gives no permission to probe or exploit any system.", "2": "The MSA sets general business and legal terms between the two companies. It does not by itself authorize testing particular systems.", "3": "A scanner license permits you to use the software. It says nothing about which networks you may point it at."},
+2: {"1": "A CVSS vector is a compact string of severity metrics for one vulnerability. It has no field for testing hours.", "2": "The executive summary is written after testing to report business risk. Operating limits have to be agreed before testing starts.", "3": "A proof of concept demonstrates that a specific flaw can be exploited. It does not set engagement rules."},
+3: {"1": "Methodology describes how the test was carried out: phases, tools and standards. It is aimed at technical reviewers and auditors.", "2": "Technical findings give affected hosts, evidence and fixes in depth, which is more detail than leadership needs.", "3": "Raw tool output is unfiltered evidence for engineers. It offers no business context and is the hardest part to read."},
+4: {"1": "CVSS does not predict when a client will patch. That depends on the organization's own process and priorities.", "2": "CVSS measures technical severity, not money. Remediation cost has to be estimated separately.", "3": "Adjusting for compensating controls is done with the Environmental metrics. The base score ignores any one organization's defenses."},
+5: {"0": "Waiting leaves a possibly active attacker in the network and may let your own activity contaminate the evidence.", "2": "Removing the tools destroys forensic evidence and may alert the attacker. Incident response belongs to the client.", "3": "Shutting down a server causes an outage you are not authorized to cause and loses volatile evidence held in memory."},
+6: {"0": "The flaw is severe, but a very low EPSS means exploitation in the wild is unlikely in the near term.", "2": "Low on both measures means low impact and low likelihood, so this belongs at the bottom of the list.", "3": "CVSS alone shows how bad exploitation could be, not how likely it is. Ignoring EPSS drops the likelihood half of the question."},
+7: {"0": "A proof of concept shows one finding is real. It does not rank that finding against the others.", "2": "The attack narrative tells the story of how the tester moved through the environment. It explains the path but does not score each item.", "3": "A tool version list supports repeatability. It says nothing about which weakness matters most."},
+8: {"0": "A report is evidence for the client, not a showcase for the tester's ability.", "2": "Length has no value of its own. Steps are included because they are needed, and padding makes a report harder to use.", "3": "Billing is governed by the contract and statement of work, not by how steps are written."},
+9: {"0": "More scanning produces more data but does not fix a mismatch about what the client expects to receive.", "2": "Adding tools raises coverage or noise. It does not ensure the scope, evidence or format match what stakeholders want.", "3": "Removing the executive summary leaves decision-makers without the business view, which makes rejection more likely."},
+10: {"0": "A decommissioned end-of-life server removes risk and surface area. It would shrink the work, not redirect the goals.", "2": "A staffing change affects who does the work, not the client's risk or objectives.", "3": "A font change is cosmetic and has no effect on risk priorities."},
+11: {"0": "Keeping client data creates an ongoing breach risk and usually violates the contract or data-retention terms.", "2": "Emailing artifacts spreads sensitive data to more people and mailboxes, ignoring need-to-know.", "3": "Publishing client data, even sanitized, discloses information about the engagement without permission and can leak details that identify the client."},
+12: {"0": "A TCP connect scan completes handshakes with the target. It is active and shows up in logs.", "2": "OS fingerprinting sends crafted packets to the target and analyzes the replies, so it is active.", "3": "A zone transfer is a request sent straight to the target's DNS server, which can log it. That makes it active."},
+13: {"1": "<code>-sn</code> does host discovery only and skips port scanning, so no service or version data is collected.", "2": "<code>-Pn</code> treats every host as online and skips the ping check. It changes discovery, not version detection.", "3": "<code>-oN</code> saves results to a normal-format text file. It controls output only."},
+14: {"1": "Scanning all 65,535 ports is done with <code>-p-</code>. <code>-sn</code> does the opposite and scans no ports.", "2": "Default NSE scripts run with <code>-sC</code> or <code>--script=default</code>.", "3": "OS detection uses <code>-O</code>, which needs port-scan results that <code>-sn</code> does not gather."},
+15: {"1": "sqlmap finds and exploits SQL injection in web applications. It does not enumerate SMB.", "2": "aircrack-ng is a wireless suite for capturing traffic and cracking WEP or WPA keys.", "3": "Hydra guesses passwords against login services. It can attack SMB logins but does not list shares, users and groups."},
+16: {"1": "Cracking hashes is the job of tools such as Hashcat or John the Ripper.", "2": "Abusing weak SMB signing involves relay tools such as Impacket's ntlmrelayx, used alongside Responder.", "3": "Payload generation is done with tools such as msfvenom. theHarvester only gathers information."},
+17: {"1": "AXFR only transfers DNS data. It gives no command execution on the server.", "2": "A zone transfer returns resource records, not files from the file system, so <code>/etc/shadow</code> is never exposed.", "3": "No passwords are involved or cracked. The result is host names, addresses and other DNS records."},
+18: {"1": "A SYN half-open scan is selected with <code>-sS</code>.", "2": "Timing is set with <code>-T0</code> to <code>-T5</code>. The most aggressive template is <code>-T5</code>.", "3": "Limiting the port list uses <code>--top-ports 100</code> or <code>-F</code>."},
+19: {"1": "A denial-of-service attack floods or crashes a target. A search query sends nothing disruptive to it.", "2": "SQL injection sends database syntax into an application's input. These are search-engine operators, not SQL.", "3": "ARP spoofing forges ARP replies on a local network segment and has nothing to do with search engines."},
+20: {"0": "<code>site:</code> limits results to a domain. On its own it does not look for text inside pages.", "1": "<code>intitle:</code> matches words in the page title only, which rarely contains email addresses.", "3": "<code>inurl:</code> matches words in the web address, not the body of the page."},
+21: {"0": "<code>pwd</code> prints the current working directory in Unix-like shells and PowerShell. It has nothing to do with accounts.", "2": "<code>sc.exe</code> queries and manages Windows services, not user accounts.", "3": "<code>msconfig.exe</code> adjusts boot and startup settings on the local machine."},
+22: {"0": "If SNMP were down, snmpwalk would time out. Valid replies show the service is running.", "2": "The scenario shows snmpwalk succeeding, so it is not being rate-limited. Rate limits could affect scan replies, but not only snmpwalk.", "3": "A single network interface is all Nmap needs for UDP scanning. The state comes from missing replies, not hardware."},
+23: {"0": "Mail servers are identified by ports such as 25, 587, 143 or 993, none of which are listed.", "1": "Nothing here suggests a decoy. This port set is exactly what a normal Domain Controller exposes.", "2": "A web server would show 80 or 443. It would not normally offer Kerberos and LDAP."},
+24: {"1": "Shodan searches data it has already collected from internet-facing hosts. It may be outdated and cannot see internal servers.", "2": "Impacket is a Python library and toolset for Windows network protocols such as SMB and Kerberos, not TLS cipher auditing.", "3": "Netcat opens raw connections. It cannot negotiate and list cipher suites by itself."},
+25: {"0": "NSE extends Nmap for network service checks. It does not inspect image layers or Kubernetes manifests.", "1": "Nessus is a general network vulnerability scanner. It offers some compliance checks, but Trivy is the purpose-built choice for images and Kubernetes configuration.", "2": "CrackMapExec assesses Windows and Active Directory networks. It does not scan containers."},
+26: {"0": "Responder poisons LLMNR, NBT-NS and mDNS to capture hashes. It does not read the domain password policy.", "2": "Hydra performs online password guessing. It would use a wordlist but cannot retrieve the policy that shapes it.", "3": "msfvenom builds payloads and shellcode. It has no directory query function."},
+27: {"1": "A full ping sweep sends many ICMP requests in a short time, a pattern that IPS signatures commonly flag.", "2": "LLMNR poisoning is an active attack that answers other hosts' queries. It is detectable and is not a discovery sweep.", "3": "An aggressive SYN scan of every host is the noisiest option and is likely to trigger port-scan alerts."},
+28: {"0": "Aggressive scanning is prohibited here and can crash controllers or disrupt a physical process.", "2": "Installing agents modifies the PLCs, which usually cannot run them and must not be altered.", "3": "Fuzzing sends malformed input on purpose and is very likely to cause faults in OT equipment."},
+29: {"0": "Installing a sniffer changes the host, which is not allowed and could void vendor support.", "2": "Adding a proxy changes the application's configuration and its traffic path, so the host would be modified.", "3": "Disabling certificate pinning alters the application and weakens its security. It also does not show how traffic is sent today."},
+30: {"0": "Documents may happen to contain secrets, but there is no standard cloud credential stored there.", "1": "Shell history can leak a key typed on the command line, but that is chance. <code>~/.aws</code> is the dedicated credential store.", "3": "The Desktop has no defined role in cloud authentication, so any key there would be accidental."},
+31: {"0": "A credentialed scan is often slower per host because it logs in and inspects installed software. Speed is not its main benefit.", "2": "Every scan needs authorization, and a credentialed one also requires the client to supply accounts.", "3": "Authenticated logins appear in security logs, so the scan is far from undetectable."},
+32: {"0": "A true negative means no flaw exists and the scanner reported none. Here the scanner did report one.", "1": "A true positive requires the flaw to exist. A closed port has no service that could have it.", "2": "A false negative is a real flaw the scanner missed, the opposite of this case."},
+33: {"1": "Wiping a server is destructive, unauthorized for a tester, and not an analysis step.", "2": "A banner does not prove safety. This specific version, 2.3.4, is known for a backdoored release.", "3": "Blocking ports is a defensive change the client makes. The tester's next job is to analyze what the version exposes."},
+34: {"1": "CVE assigns a unique identifier to a vulnerability. The ID itself is not a score.", "2": "OWASP publishes web security guidance such as the Top 10, not a 0.0 to 10.0 score for each flaw.", "3": "MITRE ATT&CK catalogs adversary tactics and techniques. It does not rate severity."},
+35: {"0": "Exploit maturity over time belongs to the Temporal metrics, called Threat metrics in CVSS v4.0.", "2": "Intrinsic exploitability (attack vector, complexity, privileges, user interaction) is part of the Base metrics.", "3": "CVSS produces a score. Patch deadlines come from the organization's remediation policy."},
+36: {"1": "Responder answers name-resolution requests to capture credentials. It does not scan web servers.", "2": "Netcat reads and writes raw network connections. It has no database of web server issues.", "3": "John the Ripper cracks password hashes offline."},
+37: {"1": "A false negative is an existing flaw that was not reported. This flaw was reported but cannot be exploited.", "2": "A zero-day is an unknown or unpatched flaw. Nothing here is new, and the feature is disabled.", "3": "A true positive would be confirmed by manual testing. Here testing disproved it."},
+38: {"0": "DAST tests a running application from the outside and does not need the source code.", "2": "IAST instruments the application and observes it while it runs. The app was never executed.", "3": "SCA checks third-party dependencies for known vulnerabilities, not unsafe logic in your own code."},
+39: {"0": "SAST looks for coding flaws in the organization's own source, not known CVEs in imported libraries.", "1": "DAST probes the running application and usually cannot tell which library versions are inside.", "3": "Fuzzing sends unexpected input to find crashes. It does not inventory dependencies."},
+40: {"1": "Fuzzing is dynamic testing that runs the code with malformed input. It is not static review.", "2": "A <code>.so</code> is a native Linux library. Converting is unnecessary and would make the code harder to read.", "3": "The JVM is the runtime that executes Java. The code under review is inside the jar."},
+41: {"0": "Deleting the method removes functionality. The problem is only how the error is reported.", "2": "Printing stack traces can expose class names, paths and logic, so the finding is valid.", "3": "Catching a broader exception hides more errors and still leaves the stack trace being printed."},
+42: {"0": "Reporting it unchanged gives the client a finding that the evidence contradicts.", "2": "Scanners often rely on version guesses or stale signatures, so their output must be verified.", "3": "SSHv1 is not enabled, so there is nothing to exploit, and pointless attempts add risk."},
+43: {"0": "Host names have no relationship to risk.", "2": "Scanner output order reflects how the tool lists results, not what matters to this business.", "3": "A long description does not mean a serious problem."},
+44: {"0": "NSE scripts in the safe category are designed not to disrupt services.", "2": "One login guess per second is a very light load. The concern would be account lockout, not a crash.", "3": "A reverse DNS lookup queries a DNS server and puts essentially no load on the Windows host."},
+45: {"0": "Mapping is done to guide testing. Adding volume to the report has no value.", "2": "Mapping does not decide whether exploit code is needed. It shows which weaknesses are worth validating.", "3": "Authorization is always required and must be in place before any mapping starts."},
+46: {"1": "Heartbleed is an over-read in OpenSSL's TLS heartbeat that leaks memory. It does not depend on SSLv2.", "2": "Shellshock is a Bash flaw that runs commands through crafted environment variables, unrelated to TLS.", "3": "BEAST targets CBC mode in TLS 1.0 and SSL 3.0 from the client side. It does not use SSLv2 or a shared RSA key."},
+47: {"1": "Changing shells does not repair a script that is missing a required keyword, and zsh uses <code>do ... done</code> in this loop form too.", "2": "A variable name is rarely the cause of this error. The shell is missing a keyword it expects.", "3": "<code>sudo</code> changes privileges. A syntax error happens during parsing, whatever the user."},
+48: {"0": "Python has no do/while statement, and a loop alone would still stop on an unhandled exception.", "1": "An iterator supplies the next item. It does not catch errors raised while processing it.", "3": "<code>if/else</code> tests conditions. It cannot intercept an exception thrown by a refused connection."},
+49: {"1": "A weak cipher affects data in transit. It does not change how the login query is evaluated.", "2": "MFA might limit the damage, but the root cause is injectable input, which would remain.", "3": "A kernel buffer overflow corrupts operating system memory. Here the database simply ran altered SQL."},
+50: {"1": "This tests for cross-site scripting, which runs in a browser, not in the server's shell.", "2": "This tests for SQL injection against a database query.", "3": "This tests for path traversal, which reads files without executing commands."},
+51: {"1": "Stored XSS is usually more dangerous because it hits every user who views the content, not just the attacker.", "2": "Reflected XSS needs no storage. The payload comes back from the request itself.", "3": "They differ in persistence and delivery, which changes both impact and how victims are reached."},
+52: {"0": "Reading server files describes path traversal or local file inclusion.", "2": "Decrypting traffic is a cryptographic or interception attack. CSRF never needs to read the traffic.", "3": "A buffer overflow corrupts memory. CSRF uses legitimate requests sent with the victim's session."},
+53: {"1": "XSS injects script into pages. No script runs here, and output encoding would not stop file reads.", "2": "TLS settings protect data in transit and have no effect on which files the application opens.", "3": "An open redirect sends users to another URL. This request returns a local file."},
+54: {"0": "JWT manipulation changes or forges token contents or signatures. Nothing is being altered here.", "1": "Cookie poisoning means tampering with a cookie's value. The flaw here is that the app never changes it at login.", "3": "A hash collision is two inputs producing the same hash. No hashing is described."},
+55: {"0": "A username plus a slowly rising number is the opposite of random.", "2": "Perfect forward secrecy protects TLS session keys. It says nothing about how session cookies are generated.", "3": "Base64 is reversible encoding, not hashing, so collisions are not involved."},
+56: {"1": "A dictionary attack guesses passwords from a list. Here the password is never recovered.", "2": "A SYN flood is a denial-of-service attack using half-open TCP connections.", "3": "DNS cache poisoning inserts false records into a resolver. It does not forward authentication to act as a user."},
+57: {"1": "Nmap scans and enumerates. It does not answer name-resolution broadcasts to capture credentials.", "2": "Netcat moves data over connections and has no poisoning function.", "3": "Nikto scans web servers for known issues."},
+58: {"1": "Badge systems are physical access controls and are not part of Kerberos.", "2": "Web certificates secure TLS. Kerberoasting works on Kerberos service tickets.", "3": "BIOS passwords are firmware settings on individual machines, outside Active Directory."},
+59: {"1": "Pass-the-cookie reuses a stolen web session cookie. It does not forge Kerberos tickets.", "2": "A SYN flood exhausts TCP connection resources and involves no authentication.", "3": "A padding-oracle attack decrypts data by abusing padding error responses in CBC encryption."},
+60: {"0": "Group Policy Preferences do not turn off Kerberos.", "2": "They do not block LDAP. SYSVOL is readable by domain users, which is why the stored value is exposed.", "3": "Those stored passwords did not rotate on their own, so old values often stayed valid for years."},
+61: {"1": "Port scanning is done with Nmap or Metasploit's scanner modules.", "2": "Wi-Fi handshakes are captured with tools such as airodump-ng.", "3": "DNS enumeration uses tools such as dnsrecon or dig."},
+62: {"1": "Many passwords against one account is classic brute force, which quickly triggers lockout. Spraying does the reverse.", "2": "Spraying is an online attack against live login services. Offline work on captured hashes is password cracking.", "3": "Spraying is normally done remotely against portals, VPNs or directory logins."},
+63: {"0": "Rapid brute force with a large wordlist produces many failures in seconds, which trips lockouts and IP blocking.", "2": "A tight shell loop sends requests as fast as the system allows, creating an obvious spike.", "3": "Unthrottled parallel requests multiply the request rate, the fastest way to be blocked."},
+64: {"0": "BloodHound maps Active Directory relationships and attack paths. It does not try passwords against SSH.", "1": "Responder captures authentication by poisoning name resolution. It does not test leaked passwords against a service.", "2": "Burp Suite works with HTTP and HTTPS web traffic, not SSH logins."},
+65: {"0": "Brute-forcing the live login creates authentication events and can lock accounts.", "2": "Relaying sends live authentication to another host. It is active, visible on the network and does not recover the password.", "3": "Spraying generates many domain logon attempts, exactly the noise the question asks to avoid."},
+66: {"1": "MD5 appears as 32 hex characters, or with a <code>$1$</code> prefix in Unix crypt form.", "2": "NTLM hashes are 32 hex characters with no <code>$</code> prefix.", "3": "SHA-1 appears as 40 hex characters and does not use <code>$2y$</code>."},
+67: {"1": "ARP poisoning redirects traffic on a network the attacker has already joined. It involves no fake access point.", "2": "Pass-the-hash reuses an NTLM hash to authenticate and has nothing to do with wireless names.", "3": "A SYN flood is a TCP denial-of-service attack."},
+68: {"0": "Deauth frames disconnect a client rather than crash the AP, and WEP is a broken encryption standard that blocks nothing here.", "2": "Deauth decrypts nothing, WPA3 cannot be decrypted this way, and MAC filtering does not protect management frames.", "3": "Deauth frames cannot change firmware, and a VLAN separates wired-side traffic, not wireless management frames."},
+69: {"0": "Online password guessing can be attempted against all four access points. WPA3 does block offline cracking of a captured handshake, but the standard WPA2-only answer is deauthentication, because WPA3 requires protected management frames.", "1": "Jamming disrupts the radio frequency itself, so it affects WPA2 and WPA3 access points alike.", "2": "An evil twin can imitate any SSID and does not depend only on the security version of AP3."},
+70: {"1": "A hidden SSID only omits the name from beacons. It is revealed when clients connect, and the frames are still visible.", "2": "Nothing indicates a global outage, and the engagement scoped a network that is expected to be broadcasting.", "3": "Monitor mode is a normal adapter feature used in authorized testing. Legality would not stop the adapter from seeing frames."},
+71: {"1": "SQL injection attacks a database through application input, not a person on the phone.", "2": "A man-in-the-middle attack intercepts communication between two parties. Here the tester is openly one party using a false story.", "3": "Privilege escalation raises access on a system after getting in. This is gathering information from a human."},
+72: {"1": "Smishing is phishing by SMS text message. This attack uses email.", "2": "A watering hole compromises a website the targets visit instead of sending them a message.", "3": "Tailgating is physically following someone through a secured door."},
+73: {"1": "A zero-day is an unknown or unpatched software flaw. <code>admin/admin</code> is a well-known configuration weakness.", "2": "A race condition depends on the timing of concurrent operations, which is not involved in a normal login.", "3": "A TLS downgrade forces weaker encryption. It does not make a default password work."},
+74: {"0": "Credential dumping extracts secrets from memory or disk. It does not depend on spaces in service paths.", "1": "Local file inclusion is a web application flaw that loads server files.", "3": "Signing bypass concerns loading untrusted DLLs. The clue here is paths with spaces, which points to missing quotes."},
+75: {"0": "The 403 comes from certificate authentication. Changing a MAC address does not supply a client identity.", "2": "An old browser changes protocol support, not the certificate requirement, and may fail to connect at all.", "3": "The tester cannot reset permissions on the target, and file permissions are not what causes this response."},
+76: {"0": "Container escape breaks out of a container to the host. Nothing here leaves an isolated runtime.", "1": "Output fuzzing is not the attack described. Fuzzing sends varied input to find faults, while this is deliberate instruction override.", "3": "Model theft copies a model's weights or behavior. The goal here is to bypass rules and leak data."},
+77: {"0": "TruffleHog searches repositories and files for leaked secrets. It does not fuzz web paths.", "1": "Postman is used to build and test API requests, not for high-volume wordlist fuzzing.", "3": "WPScan is specific to WordPress sites."},
+78: {"1": "The hash is used as it is. Nothing is decrypted or cracked.", "2": "Pass-the-hash does not change the password. The victim's credentials keep working.", "3": "It targets NTLM authentication and has no effect on TLS certificate checks."},
+79: {"1": "Fuzzing sends unexpected input to find faults.", "2": "Enumeration gathers details about systems and accounts. It does not relay traffic through a host.", "3": "Sandboxing isolates code to contain it, which restricts reach instead of extending it."},
+80: {"0": "Running as SYSTEM keeps the highest local privilege. Nothing is being reduced.", "2": "A task that launches a payload does not change firewall settings unless the payload is written to do so.", "3": "Scheduling a task does not capture traffic."},
+81: {"0": "Modifying a web script leaves an artifact that file integrity monitoring can find. It does not prevent detection.", "2": "A web shell gives command access on that web server. Lateral movement may follow, but it is not the only or direct goal.", "3": "Disk encryption is ransomware behavior. A command handler does not encrypt anything by itself."},
+82: {"1": "Wi-Fi deauthentication is done with tools such as aireplay-ng.", "2": "SQL injection testing uses tools such as sqlmap.", "3": "UDP scanning is done with Nmap (<code>-sU</code>)."},
+83: {"1": "FTP transfers files and Telnet is a legacy remote terminal. They are not the usual Windows domain execution pair.", "2": "DHCP assigns addresses and ARP resolves MAC addresses. Neither runs commands.", "3": "SNMP handles device monitoring and management, and ICMP carries diagnostics such as ping. Neither is the standard way to execute commands across a domain."},
+84: {"1": "Static analysis examines code without running it.", "2": "Threat modeling is a design exercise that identifies likely threats.", "3": "Fuzzing feeds unexpected input to software to find crashes."},
+85: {"0": "procdump captures process memory. It is abused for dumping LSASS, not for HTTP downloads.", "1": "msbuild compiles projects and is abused to execute code, not typically to download files.", "3": "Notepad is a text editor and is not a standard transfer technique."},
+86: {"1": "Open UDP ports are found with scanners or <code>netstat</code>, not <code>whoami</code>.", "2": "DNS records are queried with <code>nslookup</code> or <code>Resolve-DnsName</code>.", "3": "Handshake capture requires a wireless adapter and capture tools."},
+87: {"1": "Hydra tests logins and Nmap scans ports. Neither collects ACLs or graphs attack paths.", "2": "Nikto and sqlmap are web application testing tools.", "3": "Responder captures authentication and Wireshark analyzes packets. Neither maps AD objects and permissions."},
+88: {"0": "Kerberos tickets come from a domain controller. A workgroup host has none.", "2": "Joining a domain requires domain rights, changes the system significantly and is not a movement technique.", "3": "Disabling the network card cuts off the tester's own access."},
+89: {"0": "All four commands only read information. None writes to or formats a disk.", "2": "None of these commands installs updates or changes configuration.", "3": "<code>ss</code> lists sockets and connections. It does not capture wireless traffic."},
+90: {"0": "Exfiltration can be demonstrated with dummy files, canary data or limited proof agreed with the client.", "2": "Moving real data off-site increases exposure and cannot improve security.", "3": "Tools can transfer files perfectly well. The reason for caution is risk to the client."},
+};
 MCQS.forEach((m, i) => {
   const others = seededShuffle(m.options, i + 7).filter(k => k !== m.answer);
   const order = others.slice(); order.splice(MCQ_POS[i % MCQ_POS.length], 0, m.answer);
@@ -1965,6 +2121,7 @@ MCQS.forEach((m, i) => {
     stem: m.stem,
     options: order.map(k => m.options[k]),
     answer: order.indexOf(m.answer),
+    why: order.map(k => (MCQ_WHY[i] || {})[k] || ""),
     scenario: [m.stem, "Select the <strong>one</strong> best answer, then click <strong>Submit</strong>."],
     explain: `<p>${m.explain}</p>`
   });
@@ -1995,6 +2152,20 @@ function bodyMcq(q, st, stage) {
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
   sec.appendChild(actionsRow);
   const analysisBox = buildAnalysis(q.explain);
+  const whyBox = el("div", "mcq-why");
+  whyBox.appendChild(el("h4", null, "Why the other choices are wrong"));
+  const whyRows = [];
+  q.options.forEach((txt, i) => {
+    if (i === q.answer || !q.why[i]) return;
+    const row = el("div", "why-row");
+    const head = el("div", "why-head");
+    const opt = el("span", "mcq-text"); opt.innerHTML = txt;
+    head.append(el("span", "mcq-letter", String.fromCharCode(65 + i)), opt, el("span", "why-tag", "Your answer"));
+    const reason = el("p"); reason.innerHTML = q.why[i];
+    row.append(head, reason);
+    whyBox.appendChild(row); whyRows[i] = row;
+  });
+  analysisBox.appendChild(whyBox);
   sec.appendChild(analysisBox);
   stage.appendChild(sec);
 
@@ -2003,6 +2174,7 @@ function bodyMcq(q, st, stage) {
     items.forEach(it => { it.badge.className = "badge"; it.badge.textContent = ""; it.lbl.classList.remove("mcq-right", "mcq-wrong"); });
     pill.classList.remove("show", "full", "partial");
     analysisBox.classList.remove("show");
+    whyRows.forEach(r => r && r.classList.remove("picked"));
   }
   function doSubmit() {
     clearFeedback();
@@ -2014,6 +2186,7 @@ function bodyMcq(q, st, stage) {
     });
     st.checked = true;
     setPill(pill, ok ? 1 : 0, 1);
+    if (whyRows[st.choice]) whyRows[st.choice].classList.add("picked");
     analysisBox.classList.add("show");
   }
   function doShow() { st.choice = q.answer; items[q.answer].r.checked = true; doSubmit(); }
@@ -2024,13 +2197,16 @@ const BASE_QUESTIONS = questions.slice();
 let states = questions.map(q => freshState(q));
 let MODE = "practice";
 const EXAM_PASS = 80;
+const EXAM_MINUTES = 165;   // exam mode time limit
+const EXAM_PBQS = 5;        // random PBQs per exam, always shown first
+const EXAM_MCQS = 75;       // random multiple-choice questions per exam
 
 /* ============================================================
    GLOBAL CONTROLLER
 ============================================================ */
 let current = 0;
 const flagged = new Set();
-let timerSeconds = 90 * 60;
+let timerSeconds = EXAM_MINUTES * 60;
 let timerInterval = null;
 
 function formatTimer(s) {
@@ -2092,13 +2268,51 @@ function renderQuestion() {
 
 function goTo(i) { current = i; renderQuestion(); }
 
+/* ---- jump-to-question menu ---- */
+function openJump() {
+  const body = $("jumpBody"); body.innerHTML = "";
+  let currentBtn = null;
+  [["Performance-based questions", q => q.type !== "mcq"], ["Multiple choice", q => q.type === "mcq"]].forEach(([label, match]) => {
+    const list = questions.map((q, i) => i).filter(i => match(questions[i]));
+    if (!list.length) return;
+    body.appendChild(el("h4", null, label));
+    const grid = el("div", "jump-grid");
+    list.forEach(i => {
+      const answered = gradeQuestion(questions[i], states[i]).answered, flag = flagged.has(i);
+      const b = el("button", "jump-num", String(i + 1)); b.type = "button";
+      if (answered) b.classList.add("answered");
+      if (flag) b.classList.add("flagged");
+      if (i === current) { b.classList.add("current"); b.setAttribute("aria-current", "true"); currentBtn = b; }
+      b.setAttribute("aria-label", "Question " + (i + 1) + (answered ? ", answered" : "") + (flag ? ", flagged" : ""));
+      b.addEventListener("click", () => { closeJump(); goTo(i); });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  });
+  $("jumpInput").value = ""; $("jumpInput").max = questions.length; $("jumpInput").placeholder = "1-" + questions.length;
+  $("jumpError").textContent = "";
+  $("jumpOverlay").classList.add("show");
+  if (currentBtn) { currentBtn.focus({ preventScroll: true }); currentBtn.scrollIntoView({ block: "center" }); }
+}
+function closeJump() { $("jumpOverlay").classList.remove("show"); }
+$("jumpBtn").addEventListener("click", openJump);
+$("jumpClose").addEventListener("click", closeJump);
+$("jumpOverlay").addEventListener("click", e => { if (e.target === $("jumpOverlay")) closeJump(); });
+$("jumpForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = Number($("jumpInput").value);
+  if (!Number.isInteger(n) || n < 1 || n > questions.length) { $("jumpError").textContent = "Enter a number from 1 to " + questions.length + "."; return; }
+  closeJump(); goTo(n - 1);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("jumpOverlay").classList.contains("show")) closeJump(); });
+
 function shuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 function startMode(mode) {
   MODE = mode;
   const pbqs = BASE_QUESTIONS.filter(q => q.type !== "mcq");
   const mcqs = BASE_QUESTIONS.filter(q => q.type === "mcq");
-  questions = (mode === "exam") ? pbqs.concat(shuffled(mcqs)) : BASE_QUESTIONS.slice();
+  questions = (mode === "exam") ? shuffled(pbqs).slice(0, EXAM_PBQS).concat(shuffled(mcqs).slice(0, EXAM_MCQS)) : BASE_QUESTIONS.slice();
   states = questions.map(q => freshState(q));
   flagged.clear();
   document.body.classList.toggle("exam-mode", mode === "exam");
@@ -2111,13 +2325,14 @@ function startMode(mode) {
   $("examBottom").style.display = "flex";
   if (!window._barAdLoaded && getComputedStyle($("barAd")).display !== "none") { window._barAdLoaded = true; (adsbygoogle = window.adsbygoogle || []).push({}); }
   stopTimer();
-  if (mode === "exam") { timerSeconds = 90 * 60; startTimer(); }
+  if (mode === "exam") { timerSeconds = EXAM_MINUTES * 60; startTimer(); }
   else { $("examTimerText").textContent = "Practice mode"; }
   if (window.gtag) gtag("event", "start_" + mode, { page: "D332" });
   goTo(0);
 }
 
 function hideExamChrome() {
+  closeJump();
   document.body.classList.remove("has-exam-chrome");
   $("examChrome").style.display = "none";
   $("examScroll").style.display = "none";
@@ -2163,7 +2378,7 @@ function finishExam(timeUp) {
   $("rsPct").textContent = pct + "%";
   $("rsVerdict").textContent = pass ? "PASS" : "NOT YET";
   $("rsVerdict").className = pass ? "pass" : "fail";
-  $("rsSub").textContent = `${pts} of ${max} points · passing target ${EXAM_PASS}% · ${unanswered} question${unanswered === 1 ? "" : "s"} unanswered · time used ${formatTimer(90 * 60 - timerSeconds)}`;
+  $("rsSub").textContent = `${pts} of ${max} points · passing target ${EXAM_PASS}% · ${unanswered} question${unanswered === 1 ? "" : "s"} unanswered · time used ${formatTimer(EXAM_MINUTES * 60 - timerSeconds)}`;
   const order = ["Performance-based questions"].concat(Object.keys(doms).filter(d => d !== "Performance-based questions"));
   $("rsDomains").innerHTML = "";
   order.filter(d => doms[d]).forEach(d => {
