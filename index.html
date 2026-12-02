@@ -621,7 +621,7 @@ body{background:#ffffff;}
 .jump-num.flagged{background:#ffdd00;border-color:#d9b800;}
 .jump-num.current{border:3px solid #002855;font-weight:800;}
 /* exam mode: never reveal */
-body.exam-mode .actions, body.exam-mode .analysis{display:none !important;}
+body.exam-mode .analysis, body.exam-mode .score-pill{display:none !important;}
 #finishBtn{display:none;}
 body.exam-mode #finishBtn.on-last{display:flex;background:#97E152;color:#001731;border-color:#97E152;}
 body.exam-mode #finishBtn:hover{background:#a9ea6c;}
@@ -684,6 +684,20 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
 .ls-coffee:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,221,0,.45);}
 @media(max-width:720px){.ls-cards{grid-template-columns:1fr !important;}.ls-card .ls-qr{display:none;}}
 
+#setupScreen{min-height:100vh;background:linear-gradient(180deg,#001731 0%,#002855 45%,#001f44 100%);color:#fff;padding:0 1.25rem 3rem;font-family:'Inter',system-ui,sans-serif;}
+.su-wrap{max-width:660px;margin:0 auto;padding:1.6rem 0 0;}
+.su-back{background:none;border:none;color:#cfe3f5;font:600 14px 'Inter',sans-serif;cursor:pointer;padding:6px 0;}
+.su-back:hover{color:#fff;}
+.su-head{text-align:center;padding:1.6rem 0 1.8rem;}
+.su-kicker{display:inline-block;font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fb4e8;margin-bottom:10px;}
+.su-head h1{font:700 clamp(30px,5vw,44px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-1px;margin:0 0 10px;color:#fff;}
+.su-head p{margin:0;color:#b9d2ea;font-size:15px;}
+.su-card{background:#fff;color:#12161c;border-radius:18px;padding:1.6rem 1.5rem 1.5rem;box-shadow:0 18px 40px rgba(0,10,30,.35);}
+.su-card h2{font:700 15px 'Space Grotesk',sans-serif;color:#002855;margin:0 0 10px;}
+.su-card .su-h2{margin-top:22px;}
+.su-start{width:100%;padding:15px;font-size:15.5px;}
+.su-card .pm-count{margin:16px 0 14px;}
+
 /* practice setup + code blocks in multiple-choice questions */
 .pm-box{max-width:540px;}
 .pm-box>p{margin-bottom:10px;}
@@ -697,6 +711,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
 .pm-sims{margin-top:10px;border:1px solid var(--border-soft);border-radius:8px;}
 .pm-simtxt{display:flex;flex-direction:column;gap:2px;color:var(--text);}
 .pm-simtxt small{font-size:12px;color:var(--text-faint);}
+.pm-qty{margin-top:14px;padding:12px 14px;border:1px solid var(--border-soft);border-radius:8px;}
+.pm-qty-head{display:flex;justify-content:space-between;align-items:baseline;font:600 13px 'Space Grotesk',sans-serif;color:var(--text);}
+.pm-qty-head b{font-size:18px;color:#0070F0;}
+.pm-qty input[type=range]{width:100%;margin:8px 0 2px;accent-color:#0070F0;}
+.pm-qty input[type=range]:disabled{opacity:.4;}
+.pm-qty-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-faint);}
 .pm-count{margin:14px 0 16px;font:600 13px 'Space Grotesk',sans-serif;color:#002855;}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important;filter:none !important;}
 @media(max-width:480px){.pm-meta{display:none;}}
@@ -711,7 +731,32 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
 <meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"></head>
 <body class="practice-mode">
 
-<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads.html" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><div id="landingScreen" style="height: auto !important; min-height: 0px !important; display: block;">
+<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads.html" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><div id="setupScreen" style="display:none;">
+  <div class="su-wrap">
+    <button class="su-back" id="pmCancel" type="button">&larr; Back</button>
+    <div class="su-head">
+      <span class="su-kicker">Practice mode</span>
+      <h1>Practice setup</h1>
+      <p>Choose what to study, then decide how many questions you want.</p>
+    </div>
+    <div class="su-card">
+      <h2>1. Exam objectives</h2>
+      <div class="pm-tools"><button class="pm-link" id="pmAll" type="button">Select all</button><button class="pm-link" id="pmNone" type="button">Clear</button></div>
+      <div class="chk-list pm-list" id="pmList"></div>
+      <h2 class="su-h2">2. Simulations</h2>
+      <label class="chk pm-sims"><input type="checkbox" id="pmSims"><span class="pm-simtxt"><b id="pmSimsLabel">Include the simulations</b><small>Performance-based questions: tables, tool matching, scripts and hands-on tasks.</small></span></label>
+      <h2 class="su-h2">3. Number of questions</h2>
+      <div class="pm-qty">
+        <div class="pm-qty-head"><label for="pmQty">Questions</label><b id="pmQtyVal">0</b></div>
+        <input type="range" id="pmQty" min="1" max="1" value="1">
+        <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">1</span></div>
+      </div>
+      <div class="pm-count" id="pmCount"></div>
+      <button class="btn btn-primary su-start" id="pmStart" type="button">Start practice</button>
+    </div>
+  </div>
+</div>
+<div id="landingScreen" style="height: auto !important; min-height: 0px !important; display: block;">
   <div class="ls-hero">
     <a class="ls-brand" href="https://wguexams.github.io/">
       <span class="ls-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
@@ -864,21 +909,6 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
       <button class="ls-begin" id="retakeBtn" type="button">Retake exam (new order)</button>
       <button class="ls-ghost" id="toPracticeBtn" type="button">Practice mode</button>
       <button class="ls-ghost" id="rsHomeBtn" type="button">Back to start</button>
-    </div>
-  </div>
-</div>
-
-<div class="cm-overlay" id="pmOverlay">
-  <div class="cm-box pm-box" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <h3 id="pmTitle">Practice setup</h3>
-    <p>Pick the exam objectives you want to study.</p>
-    <div class="pm-tools"><button class="pm-link" id="pmAll" type="button">Select all</button><button class="pm-link" id="pmNone" type="button">Clear</button></div>
-    <div class="chk-list pm-list" id="pmList"></div>
-    <label class="chk pm-sims"><input type="checkbox" id="pmSims"><span class="pm-simtxt"><b id="pmSimsLabel">Include the simulations</b><small>Performance-based questions: tables, tool matching, scripts and hands-on tasks.</small></span></label>
-    <div class="pm-count" id="pmCount"></div>
-    <div class="cm-btns">
-      <button class="btn btn-ghost" id="pmCancel" type="button">Cancel</button>
-      <button class="btn btn-primary" id="pmStart" type="button">Start practice</button>
     </div>
   </div>
 </div>
@@ -1407,7 +1437,7 @@ function bodyTable(q, st, stage) {
   table.appendChild(tbody); wrap.appendChild(table); sec.appendChild(wrap);
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
-  actionsRow.querySelectorAll("button")[2].textContent = "Reset All";
+  { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const safe = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const analysisHtml = "<ul>" + q.rows.map(r => `<li><strong><code>${safe(r.payload)}</code></strong><br>${r.vuln}. Remediation: ${safe(r.remed)}<br>${r.why}</li>`).join("") + "</ul>";
@@ -1525,7 +1555,7 @@ function bodyMulti(q, st, stage) {
   sec.appendChild(grid);
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
-  actionsRow.querySelectorAll("button")[2].textContent = "Reset All";
+  { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const analysisBox = buildAnalysis(q.explain);
   sec.appendChild(analysisBox);
@@ -1646,7 +1676,7 @@ function bodySim(q, st, stage) {
   sec.appendChild(grid);
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
-  actionsRow.querySelectorAll("button")[2].textContent = "Reset All";
+  { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const analysisBox = buildAnalysis(q.explain);
   sec.appendChild(analysisBox);
@@ -1819,7 +1849,7 @@ function bodyRecon(q, st, stage) {
   sec.appendChild(partWrap);
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
-  actionsRow.querySelectorAll("button")[2].textContent = "Reset All";
+  { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const analysisBox = buildAnalysis(q.explain);
   sec.appendChild(analysisBox);
@@ -1922,7 +1952,7 @@ function bodyWebsim(q, st, stage) {
   back.addEventListener("click", () => go("home"));
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
-  actionsRow.querySelectorAll("button")[2].textContent = "Reset All";
+  { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const analysisBox = buildAnalysis(q.explain);
   sec.appendChild(analysisBox);
@@ -2087,7 +2117,7 @@ function bodyScript(q, st, stage) {
   grid.append(pool, script); sec.appendChild(grid);
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
-  actionsRow.querySelectorAll("button")[2].textContent = "Reset All";
+  { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const analysisBox = buildAnalysis(q.explain);
   sec.appendChild(analysisBox);
@@ -2212,16 +2242,29 @@ function sectionHead(sec, titleText, subText) {
   if (subText) sec.appendChild(el("div", "sub", subText));
 }
 
-function buildActions(onSubmit, onShow, onReset) {
+function buildActions(onSubmit, onShow, onReset, selfToggle) {
   const row = el("div", "actions");
+  const practice = MODE === "practice";
   const submitBtn = el("button", "btn btn-primary", "Submit"); submitBtn.type = "button";
   const showBtn = el("button", "btn btn-ghost", "Show Answer"); showBtn.type = "button";
   const resetBtn = el("button", "btn btn-ghost", "Reset"); resetBtn.type = "button";
   const pill = el("span", "score-pill");
   submitBtn.addEventListener("click", onSubmit);
-  showBtn.addEventListener("click", onShow);
+  if (practice && !selfToggle) {
+    // practice mode: one button that reveals the answer, then hides it again (hiding clears the question)
+    let shown = false;
+    showBtn.addEventListener("click", () => {
+      if (shown) { onReset(); return; }
+      onShow(); shown = true; showBtn.textContent = "Hide Answer";
+    });
+  } else showBtn.addEventListener("click", onShow);
   resetBtn.addEventListener("click", onReset);
-  row.append(submitBtn, showBtn, resetBtn, pill);
+  if (practice) row.append(submitBtn, showBtn, pill);
+  else {
+    // exam mode: no Submit / Show Answer (nothing is ever revealed); just a button that fully clears this question
+    resetBtn.textContent = "Reset Answer";
+    row.append(resetBtn, pill);
+  }
   return { row, pill };
 }
 
@@ -2292,7 +2335,7 @@ function bodyMcq(q, st, stage) {
   });
   sec.appendChild(list);
 
-  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset, true);
   sec.appendChild(actionsRow);
   Array.from(actionsRow.querySelectorAll("button")).filter(b => b.textContent.trim() === "Reset").forEach(b => b.remove());
   let shown = false, prevSel = [];
@@ -2407,7 +2450,10 @@ function renderQuestion() {
   titleEl.appendChild(chip);
 
   const qbody = $("qreadBody"); qbody.innerHTML = "";
-  q.scenario.forEach(t => { const p = el("p"); p.innerHTML = t; qbody.appendChild(p); });
+  q.scenario.forEach(t => {
+    if (MODE === "practice" && /Reset All/.test(t)) t = "If you want to see the solution, click <strong>Show Answer</strong>. Click <strong>Hide Answer</strong> to clear the simulation and try again.";
+    const p = el("p"); p.innerHTML = t; qbody.appendChild(p);
+  });
   closeQRead();
 
   document.querySelector(".brief").style.display = (q.type === "mcq") ? "none" : "";
@@ -2475,6 +2521,7 @@ function startMode(mode, opts) {
   else {
     const o = opts || { domains: mcqs.map(q => q.domain), sims: true };
     questions = (o.sims ? pbqs : []).concat(mcqs.filter(q => o.domains.includes(q.domain)));
+    if (o.count != null && o.count < questions.length) questions = shuffled(questions).slice(0, o.count);
   }
   states = questions.map(q => freshState(q));
   flagged.clear();
@@ -2504,7 +2551,7 @@ function hideExamChrome() {
   closeQRead();
   document.querySelectorAll(".ddos-win").forEach(w => w.remove());
 }
-function showLanding() { hideExamChrome(); $("resultsScreen").style.display = "none"; $("landingScreen").style.display = "block"; window.scrollTo(0, 0); }
+function showLanding() { $("setupScreen").style.display = "none"; hideExamChrome(); $("resultsScreen").style.display = "none"; $("landingScreen").style.display = "block"; window.scrollTo(0, 0); }
 
 const changedOther = st => st.steps.some(Boolean) || st.ck.length > 0;
 
@@ -2571,12 +2618,18 @@ function pmUpdate() {
   const c = pmCounts(), simN = BASE_QUESTIONS.filter(q => q.type !== "mcq").length;
   let n = 0; practicePrefs.domains.forEach(d => { n += c[d] || 0; });
   if (practicePrefs.sims) n += simN;
-  $("pmCount").textContent = n + " question" + (n === 1 ? "" : "s") + " selected";
+  const qty = $("pmQty");
+  qty.disabled = n === 0; qty.max = Math.max(n, 1);
+  const v = (practicePrefs.count == null || practicePrefs.count > n) ? n : practicePrefs.count;
+  qty.value = Math.max(v, n === 0 ? 1 : 1);
+  $("pmQtyVal").textContent = n === 0 ? 0 : Number(qty.value);
+  $("pmQtyMax").textContent = n;
+  $("pmCount").textContent = n === 0 ? "No questions selected" : Number(qty.value) + " of " + n + " selected questions" + (Number(qty.value) < n ? " (random mix)" : "");
   $("pmStart").disabled = n === 0;
 }
 function openPracticeSetup() {
   const c = pmCounts(), doms = Object.keys(c), simN = BASE_QUESTIONS.filter(q => q.type !== "mcq").length;
-  if (!practicePrefs) practicePrefs = { domains: new Set(doms), sims: true };
+  if (!practicePrefs) practicePrefs = { domains: new Set(doms), sims: true, count: null };
   const list = $("pmList"); list.innerHTML = "";
   doms.forEach(d => {
     const lbl = el("label", "chk");
@@ -2589,9 +2642,10 @@ function openPracticeSetup() {
   $("pmSimsLabel").textContent = "Include the " + simN + " simulations";
   $("pmSims").checked = practicePrefs.sims;
   pmUpdate();
-  $("pmOverlay").classList.add("show");
+  hideExamChrome(); $("landingScreen").style.display = "none"; $("resultsScreen").style.display = "none";
+  $("setupScreen").style.display = "block"; window.scrollTo(0, 0);
 }
-function closePracticeSetup() { $("pmOverlay").classList.remove("show"); }
+function closePracticeSetup() { $("setupScreen").style.display = "none"; showLanding(); }
 function setAllObjectives(on) {
   practicePrefs.domains = new Set(on ? Object.keys(pmCounts()) : []);
   $("pmList").querySelectorAll("input").forEach(i => { i.checked = on; });
@@ -2600,10 +2654,10 @@ function setAllObjectives(on) {
 $("pmAll").addEventListener("click", () => setAllObjectives(true));
 $("pmNone").addEventListener("click", () => setAllObjectives(false));
 $("pmSims").addEventListener("change", () => { practicePrefs.sims = $("pmSims").checked; pmUpdate(); });
+$("pmQty").addEventListener("input", () => { const q = $("pmQty"); practicePrefs.count = Number(q.value) >= Number(q.max) ? null : Number(q.value); pmUpdate(); });
 $("pmCancel").addEventListener("click", closePracticeSetup);
-$("pmOverlay").addEventListener("click", e => { if (e.target === $("pmOverlay")) closePracticeSetup(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && $("pmOverlay").classList.contains("show")) closePracticeSetup(); });
-$("pmStart").addEventListener("click", () => { closePracticeSetup(); startMode("practice", { domains: Array.from(practicePrefs.domains), sims: practicePrefs.sims }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("setupScreen").style.display === "block") closePracticeSetup(); });
+$("pmStart").addEventListener("click", () => { $("setupScreen").style.display = "none"; startMode("practice", { domains: Array.from(practicePrefs.domains), sims: practicePrefs.sims, count: practicePrefs.count }); });
 $("practiceBtn").addEventListener("click", openPracticeSetup);
 $("beginBtn").addEventListener("click", () => startMode("exam"));
 $("retakeBtn").addEventListener("click", () => startMode("exam"));
