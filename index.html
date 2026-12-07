@@ -694,8 +694,18 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
 
 #setupScreen{min-height:100vh;background:linear-gradient(180deg,#001731 0%,#002855 45%,#001f44 100%);color:#fff;padding:0 1.25rem 3rem;font-family:'Inter',system-ui,sans-serif;}
 .su-wrap{max-width:660px;margin:0 auto;padding:1.6rem 0 0;}
-.su-back{background:none;border:none;color:#cfe3f5;font:600 14px 'Inter',sans-serif;cursor:pointer;padding:6px 0;}
-.su-back:hover{color:#fff;}
+.su-back{-webkit-appearance:none;appearance:none;background:transparent !important;border:0 !important;box-shadow:none !important;outline:0;color:#9fc2e6;font:600 14px 'Inter',sans-serif;cursor:pointer;padding:6px 10px 6px 0;margin:0;border-radius:6px;transition:color .15s ease;}
+.su-back:hover{color:#fff;background:transparent !important;}
+.su-back:focus-visible{outline:2px solid #7fb4e8;outline-offset:2px;}
+.pm-shuffle{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--border-soft);border-radius:8px;cursor:pointer;background:var(--panel-3);}
+.pm-shuffle .pm-simtxt b{font-weight:600;font-size:13.5px;}
+.pm-switch{position:relative;flex:none;width:44px;height:24px;}
+.pm-switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:2;}
+.pm-switch i{position:absolute;inset:0;border-radius:99px;background:#b8c4d2;transition:background .18s ease;}
+.pm-switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s ease;}
+.pm-switch input:checked+i{background:#0070F0;}
+.pm-switch input:checked+i::after{transform:translateX(20px);}
+.pm-switch input:focus-visible+i{outline:2px solid #0070F0;outline-offset:2px;}
 .su-head{text-align:center;padding:1.6rem 0 1.8rem;}
 .su-kicker{display:inline-block;font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fb4e8;margin-bottom:10px;}
 .su-head h1{font:700 clamp(30px,5vw,44px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-1px;margin:0 0 10px;color:#fff;}
@@ -703,7 +713,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
 .su-card{background:#fff;color:#12161c;border-radius:18px;padding:1.6rem 1.5rem 1.5rem;box-shadow:0 18px 40px rgba(0,10,30,.35);}
 .su-card h2{font:700 15px 'Space Grotesk',sans-serif;color:#002855;margin:0 0 10px;}
 .su-card .su-h2{margin-top:22px;}
-.su-start{width:100%;padding:15px;font-size:15.5px;}
+.su-actions{display:flex;gap:12px;}
+.su-start{flex:1;width:auto;padding:15px;font-size:15.5px;}
+.su-backbtn{flex:0 0 32%;padding:15px;font-size:15.5px;}
+.su-backbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.su-card .su-backbtn{background:var(--panel-3);color:#000;font-weight:700;border:0;}
+.su-card .su-backbtn:hover{background:var(--panel-2);color:#000;}
 .su-card .pm-count{margin:16px 0 14px;}
 
 /* practice setup + code blocks in multiple-choice questions */
@@ -741,7 +756,6 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
 
 <div id="setupScreen" style="display: none;">
   <div class="su-wrap">
-    <button class="su-back" id="pmCancel" type="button">← Back</button>
     <div class="su-head">
       <span class="su-kicker">Practice mode</span>
       <h1>Practice setup</h1>
@@ -759,8 +773,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
         <input type="range" id="pmQty" min="1" max="48" value="1">
         <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">48</span></div>
       </div>
+      <label class="pm-shuffle" for="pmShuffle"><span class="pm-simtxt"><b>Shuffle questions &amp; answer choices</b></span><span class="pm-switch"><input type="checkbox" id="pmShuffle" checked><i></i></span></label>
       <div class="pm-count" id="pmCount">48 of 48 selected questions</div>
-      <button class="btn btn-primary su-start" id="pmStart" type="button">Start practice</button>
+      <div class="su-actions">
+        <button class="btn btn-ghost su-backbtn" id="pmCancel" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg><span>Back</span></button>
+        <button class="btn btn-primary su-start" id="pmStart" type="button">Start practice</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2539,6 +2557,23 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("jumpOve
 
 function shuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+/* Shuffle the A/B/C/D order of a multiple-choice question: remap options, correct answers, per-option
+   explanations, and any "Option C" style letter references inside the explanation text. */
+function shuffleChoices(q) {
+  if (q.type !== "mcq") return q;
+  const n = q.options.length, perm = shuffled(Array.from({ length: n }, (_, i) => i));   // perm[newIdx] = oldIdx
+  const L = i => String.fromCharCode(65 + i), newOf = {};
+  perm.forEach((oldI, newI) => { newOf[L(oldI)] = L(newI); });
+  const re = /\b((?:[Oo]ption|[Cc]hoice|[Aa]nswer)s?\s+)([A-Z](?:(?:,\s*(?:and\s+)?|\s+(?:and|or)\s+)[A-Z])*)\b/g;
+  const fix = t => typeof t !== "string" ? t : t.replace(re, (m, pre, letters) => pre + letters.replace(/[A-Z]/g, c => newOf[c] || c));
+  const c = Object.assign({}, q);
+  c.options = perm.map(o => q.options[o]);
+  c.answers = q.answers.map(a => perm.indexOf(a)).sort((a, b) => a - b);
+  c.why = Array.isArray(q.why) ? perm.map(o => fix(q.why[o])) : q.why;
+  c.explain = fix(q.explain);
+  return c;
+}
+
 function startMode(mode, opts) {
   MODE = mode;
   const pbqs = BASE_QUESTIONS.filter(q => q.type !== "mcq");
@@ -2546,8 +2581,9 @@ function startMode(mode, opts) {
   if (mode === "exam") questions = shuffled(pbqs).slice(0, EXAM_PBQS).concat(shuffled(mcqs).slice(0, EXAM_MCQS));
   else {
     const o = opts || { domains: mcqs.map(q => q.domain), sims: true };
-    questions = (o.sims ? pbqs : []).concat(mcqs.filter(q => o.domains.includes(q.domain)));
-    if (o.count != null && o.count < questions.length) questions = shuffled(questions).slice(0, o.count);
+    questions = BASE_QUESTIONS.filter(q => q.type === "mcq" ? o.domains.includes(q.domain) : !!o.sims);
+    if (o.shuffle !== false) questions = shuffled(questions).map(shuffleChoices);
+    if (o.count != null && o.count < questions.length) questions = questions.slice(0, o.count);
   }
   states = questions.map(q => freshState(q));
   flagged.clear();
@@ -2650,12 +2686,13 @@ function pmUpdate() {
   qty.value = Math.max(v, n === 0 ? 1 : 1);
   $("pmQtyVal").textContent = n === 0 ? 0 : Number(qty.value);
   $("pmQtyMax").textContent = n;
-  $("pmCount").textContent = n === 0 ? "No questions selected" : Number(qty.value) + " of " + n + " selected questions" + (Number(qty.value) < n ? " (random mix)" : "");
+  $("pmCount").textContent = n === 0 ? "No questions selected" : Number(qty.value) + " of " + n + " selected questions" + (Number(qty.value) < n ? (practicePrefs.shuffle ? " (random mix)" : " (in order)") : "");
   $("pmStart").disabled = n === 0;
 }
+function pmShuffleHint() {}
 function openPracticeSetup() {
   const c = pmCounts(), doms = Object.keys(c), simN = BASE_QUESTIONS.filter(q => q.type !== "mcq").length;
-  if (!practicePrefs) practicePrefs = { domains: new Set(doms), sims: true, count: null };
+  if (!practicePrefs) practicePrefs = { domains: new Set(doms), sims: true, count: null, shuffle: true };
   const list = $("pmList"); list.innerHTML = "";
   doms.forEach(d => {
     const lbl = el("label", "chk");
@@ -2667,6 +2704,8 @@ function openPracticeSetup() {
   });
   $("pmSimsLabel").textContent = "Include the " + simN + " simulations";
   $("pmSims").checked = practicePrefs.sims;
+  $("pmShuffle").checked = practicePrefs.shuffle;
+  pmShuffleHint();
   pmUpdate();
   hideExamChrome(); $("landingScreen").style.display = "none"; $("resultsScreen").style.display = "none";
   $("setupScreen").style.display = "block"; window.scrollTo(0, 0);
@@ -2679,11 +2718,12 @@ function setAllObjectives(on) {
 }
 $("pmAll").addEventListener("click", () => setAllObjectives(true));
 $("pmNone").addEventListener("click", () => setAllObjectives(false));
+$("pmShuffle").addEventListener("change", () => { practicePrefs.shuffle = $("pmShuffle").checked; pmShuffleHint(); pmUpdate(); });
 $("pmSims").addEventListener("change", () => { practicePrefs.sims = $("pmSims").checked; pmUpdate(); });
 $("pmQty").addEventListener("input", () => { const q = $("pmQty"); practicePrefs.count = Number(q.value) >= Number(q.max) ? null : Number(q.value); pmUpdate(); });
 $("pmCancel").addEventListener("click", closePracticeSetup);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("setupScreen").style.display === "block") closePracticeSetup(); });
-$("pmStart").addEventListener("click", () => { $("setupScreen").style.display = "none"; startMode("practice", { domains: Array.from(practicePrefs.domains), sims: practicePrefs.sims, count: practicePrefs.count }); });
+$("pmStart").addEventListener("click", () => { $("setupScreen").style.display = "none"; startMode("practice", { domains: Array.from(practicePrefs.domains), sims: practicePrefs.sims, count: practicePrefs.count, shuffle: practicePrefs.shuffle }); });
 $("practiceBtn").addEventListener("click", openPracticeSetup);
 $("beginBtn").addEventListener("click", () => startMode("exam"));
 $("retakeBtn").addEventListener("click", () => startMode("exam"));
