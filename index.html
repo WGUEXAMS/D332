@@ -162,6 +162,8 @@ body.has-exam-chrome #examScroll{position:fixed;top:100px;bottom:76px;left:0;rig
 /* ---------- Reused components from earlier question-type builds ---------- */
 .table-wrap{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:10px;overflow-x:auto;}
 table.pbq{width:100%;border-collapse:collapse;min-width:760px;}
+.match-q table.pbq{table-layout:fixed;min-width:640px;}
+.match-q table.pbq th:nth-child(2),.match-q table.pbq td:nth-child(2){width:210px;}
 table.pbq th{text-align:left;font-weight:650;font-size:.82rem;color:var(--text-dim);padding:8px 14px;border-bottom:1px solid var(--border-soft);border-top:1px solid var(--border-soft);font-family:'Space Grotesk',sans-serif;}
 table.pbq td{padding:10px 14px;border-bottom:1px solid var(--border-soft);vertical-align:top;}
 table.pbq tr:last-child td{border-bottom:0;}
@@ -660,6 +662,14 @@ body.practice-mode #examTimerText{font-weight:600;}
 @media(max-width:640px){.rs-grid{grid-template-columns:1fr;}}
 
 /* confirm modal */
+.review-sum{padding:12px 18px 0;font-size:13.5px;color:#002855;font-weight:600;}
+.review-sum b{font-weight:800;}
+.review-foot{display:flex;gap:10px;justify-content:flex-end;padding:14px 18px;border-top:1px solid #e3e9f2;background:#f7f9fc;}
+.review-foot button{padding:11px 20px;border-radius:8px;font:600 14px 'Inter',sans-serif;cursor:pointer;}
+.review-foot .rv-back{background:#fff;border:1px solid #9fb6d3;color:#002855;}
+.review-foot .rv-back:hover{background:#eef4fb;}
+.review-foot .rv-finish{background:#97E152;border:1px solid #97E152;color:#001731;}
+.review-foot .rv-finish:hover{filter:brightness(.95);}
 .cm-overlay{position:fixed;inset:0;background:rgba(0,10,30,.6);display:none;align-items:center;justify-content:center;z-index:500;padding:20px;}
 .cm-overlay.show{display:flex;}
 .cm-box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.35);}
@@ -770,12 +780,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
       <label class="chk pm-sims"><input type="checkbox" id="pmSims"><span class="pm-simtxt"><b id="pmSimsLabel">Include the 8 simulations</b><small>Performance-based questions: tables, tool matching, scripts and hands-on tasks.</small></span></label>
       <h2 class="su-h2">3. Number of questions</h2>
       <div class="pm-qty">
-        <div class="pm-qty-head"><label for="pmQty">Questions</label><b id="pmQtyVal">59</b></div>
-        <input type="range" id="pmQty" min="1" max="59" value="1">
-        <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">59</span></div>
+        <div class="pm-qty-head"><label for="pmQty">Questions</label><b id="pmQtyVal">346</b></div>
+        <input type="range" id="pmQty" min="1" max="346" value="1">
+        <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">346</span></div>
       </div>
       <label class="pm-shuffle" for="pmShuffle"><span class="pm-simtxt"><b>Shuffle questions &amp; answer choices</b></span><span class="pm-switch"><input type="checkbox" id="pmShuffle" checked=""><i></i></span></label>
-      <div class="pm-count" id="pmCount">59 of 59 selected questions</div>
+      <div class="pm-count" id="pmCount">346 of 346 selected questions</div>
       <div class="su-actions">
         <button class="btn btn-ghost su-backbtn" id="pmCancel" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg><span>Back</span></button>
         <button class="btn btn-primary su-start" id="pmStart" type="button">Start practice</button>
@@ -783,7 +793,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     </div>
   </div>
 </div>
-<div id="landingScreen" style="height: auto !important; min-height: 0px !important; display: block;">
+<div id="landingScreen" style="display: block; height: auto !important; min-height: 0px !important;">
   <div class="ls-hero">
     <a class="ls-brand" href="https://wguexams.github.io/">
       <span class="ls-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
@@ -870,6 +880,26 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
   </div>
 </div>
 
+<div class="jump-overlay" id="reviewOverlay">
+  <div class="jump-modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="jump-head">
+      <span id="reviewTitle">Review your answers</span>
+      <button class="jump-close" id="reviewClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="review-sum" id="reviewSum"></div>
+    <div class="jump-legend">
+      <span><i class="k-answered"></i>Answered</span>
+      <span><i class="k-skipped"></i>Skipped</span>
+      <span><i class="k-flagged"></i>Flagged</span>
+    </div>
+    <div class="jump-body" id="reviewBody"></div>
+    <div class="review-foot">
+      <button class="rv-back" id="reviewBack" type="button">Back to exam</button>
+      <button class="rv-finish" id="reviewFinish" type="button">Finish exam</button>
+    </div>
+  </div>
+</div>
+
 <div class="jump-overlay" id="jumpOverlay">
   <div class="jump-modal" role="dialog" aria-modal="true" aria-labelledby="jumpTitle">
     <div class="jump-head">
@@ -911,7 +941,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
           <span class="title"><span class="dot"></span>Question</span>
           <button class="qx-close" id="qreadClose" type="button">✕</button>
         </div>
-        <div class="qread-body" id="qreadBody"><p><p>A penetration tester is attempting to discover vulnerabilities in a company's web application. Which of the following tools would most likely assist with testing the security of the web application?</p></p><p>Select the <strong>one</strong> best answer, then click <strong>Submit</strong>.</p></div>
+        <div class="qread-body" id="qreadBody"><p></p><p>A penetration tester is attempting to discover vulnerabilities in a company's web application. Which of the following tools would most likely assist with testing the security of the web application?</p><p></p><p>Select the <strong>one</strong> best answer, then click <strong>Submit</strong>.</p></div>
       </div>
     </div>
 
@@ -924,7 +954,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
   <div class="rs-inner">
     <span class="ls-pill"><span class="ls-dot"></span>EXAM COMPLETE</span>
     <h1 id="rsTitle">Your score</h1>
-    <div class="rs-score"><b id="rsPct">0%</b><span id="rsVerdict">-</span></div>
+    <div class="rs-score"><b id="rsPct">0</b><span id="rsVerdict">-</span></div>
     <p class="rs-sub" id="rsSub"></p>
     <div class="rs-grid" id="rsDomains"></div>
     <p class="rs-note">Exam mode doesn't reveal answers. To see explanations, study the same questions in Practice mode.</p>
@@ -968,7 +998,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     Finish Exam
   </button>
   <button class="prevnext-btn" id="nextBtn" type="button">
-    Next
+    <span id="nextLabel">Next</span>
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg>
   </button>
 </div>
@@ -1036,7 +1066,7 @@ let questions = [
     scenario: [
       "You are in the reconnaissance and enumeration phase of an external engagement against <code>acmefreight.example</code>. The scope is passive and active information gathering of public-facing assets.",
       "<strong>Instructions:</strong> For each task, select the single most appropriate tool.",
-      "To restore the simulation to its original state at any time, click the <strong>Reset</strong> button."
+      "To restore the simulation to its original state at any time, click the <strong>Reset All</strong> button."
     ],
     options: ["theHarvester", "dig", "whois", "Nmap", "Shodan", "WPScan", "Nikto", "Amass", "Censys"],
     rows: [
@@ -1048,7 +1078,7 @@ let questions = [
         why: "whois returns domain and IP registration records: registrar, dates and contacts." },
       { task: "Enumerate open ports, services and versions on the discovered hosts.", answer: "Nmap",
         why: "Nmap is the standard port and service scanner, including version and script scanning." },
-      { task: "Discover internet-exposed devices and banners for the target's IP ranges without scanning them yourself.", answer: "Shodan",
+      { task: "Discover internet-exposed devices and banners for the target's IP ranges without scanning them yourself.", answer: "Shodan", alt: ["Censys"],
         why: "Shodan indexes internet-facing hosts and banners that others have already scanned, so you learn exposure passively." },
       { task: "Enumerate plugins, themes and users on a site you've confirmed runs WordPress.", answer: "WPScan",
         why: "WPScan is the WordPress-specific scanner for core, plugin, theme and user enumeration." },
@@ -1138,20 +1168,26 @@ let questions = [
         ] }
     ],
     explain: `
-      <h3>Output 1</h3>
+      <h3>Output 1: which tool, and which command</h3>
       <ul>
-        <li>The list of e-mail addresses and hosts gathered by searching Google is typical of <strong>theHarvester</strong>.</li>
-        <li><code>-d</code> is the target domain, <code>-l 200</code> limits the results to 200 and <code>-b</code> names the data source. The other command swaps the domain and the source. In the real tool the source is a short name such as <code>google</code>.</li>
+        <li><strong>Why it is theHarvester:</strong> the report has the sections <code>[*] Emails found</code>, <code>[*] Hosts found</code> and <code>[*] No IPs found</code>, plus the lines <code>Searching 100 results</code> and <code>[*] Searching Google</code>. Those are the signature of theHarvester, an OSINT tool that collects e-mail addresses, host names and IPs from public sources such as search engines.</li>
+        <li><strong>Why not the others:</strong> Nmap prints a <code>PORT STATE SERVICE</code> table, WHOIS prints registration fields (registrar, dates, name servers), and dig prints DNS resource records such as <code>IN A</code>. None of those layouts appear here.</li>
+        <li><strong>Why this command:</strong> <code>-d someclouddomain.org</code> sets the domain to investigate (every address and host in the output belongs to it), <code>-l 200</code> limits the search to 200 results (matching the "Searching 200 results" line) and <code>-b google.com</code> names the data source.</li>
+        <li><strong>Why not the other command:</strong> <code>-d google.com -b someclouddomain.org</code> swaps the two values, so it would investigate google.com using someclouddomain.org as the source, which is the opposite of what the output shows. (In the real tool the source is a short name such as <code>google</code>.)</li>
       </ul>
-      <h3>Output 2</h3>
+      <h3>Output 2: which two commands</h3>
       <ul>
-        <li>The local DNS server has no Internet access, so both lookups must use the public server, <strong>8.8.8.8</strong>.</li>
-        <li><code>nslookup someclouddomain.org 8.8.8.8</code> shows that server in its output, and <code>dig @8.8.8.8 +noall +answer</code> returns the full A record lines. <code>+short</code> would print only the IP addresses.</li>
+        <li><strong>The scenario decides the server:</strong> the local DNS server (192.168.20.66) has no Internet access, so any command that uses it, or that relies on the default resolver, cannot return a public answer. The output confirms the public server: <code>Address: 8.8.8.8</code> and <code>Non-Authoritative answer</code> in the nslookup block.</li>
+        <li><strong><code>&gt; nslookup someclouddomain.org 8.8.8.8</code> is correct</strong> because the trailing <code>8.8.8.8</code> is the server to ask. It produces the <code>Server / Address</code> header and the two addresses shown.</li>
+        <li><strong><code>$ dig @8.8.8.8 +noall +answer someclouddomain.org</code> is correct</strong> because <code>@8.8.8.8</code> selects the public server and <code>+noall +answer</code> prints only the answer section, which is exactly the two lines <code>someclouddomain.org. 300 IN A ...</code> (name, TTL, class, type, address).</li>
+        <li><strong>Why <code>+short</code> is wrong:</strong> it prints only the bare IP addresses, with no name, TTL or <code>IN A</code> columns, so it would not match the dig output shown. <code>dig someclouddomain.org +noall +short</code> also has no <code>@server</code>, so it would use the local resolver.</li>
+        <li><strong>Why the 192.168.20.66 and plain nslookup options are wrong:</strong> they query the private server (or the default one), which cannot resolve Internet names here.</li>
       </ul>
-      <h3>Output 3</h3>
+      <h3>Output 3: reading the two WHOIS records</h3>
       <ul>
-        <li>The IP address record names <strong>Amazon</strong> as the organization that hosts it.</li>
-        <li>The domain record lists the registrar <strong>LocalComputerPro's, Inc.</strong> and the creation date <strong>1993-09-22T04:00:38Z</strong>. The 2010 and 2015 dates belong to the IP address block.</li>
+        <li><strong>Command 1 is a WHOIS on an IP address</strong>, so it describes the network block, not the domain. <code>NetName: Amazon-05</code> and <code>Organization: Amazon.com, Inc.</code> show who owns the address space the site's IP sits in. That is where the domain is hosted: <strong>Amazon</strong>. ARIN is only the registry that holds the record (see the <code>Ref</code> line), not the host.</li>
+        <li><strong>Command 2 is a WHOIS on the domain.</strong> <code>Registrar: LocalComputerPro's, Inc.</code> is the company that registered the domain, which answers "who registered the domain". It is not the host and not ARIN.</li>
+        <li><strong>The date to choose is the Creation Date, 1993-09-22T04:00:38Z.</strong> That is when the domain was first registered. <code>2021-02-15</code> is only the last update, and <code>2021-08-14</code> is the expiry date. The <code>2010-08-27</code> and <code>2015-09-24</code> dates belong to the Amazon IP block record in command 1, not to the domain.</li>
       </ul>`
   },
 
@@ -1199,19 +1235,31 @@ let questions = [
       ]
     },
     explain: `
-      <h3>The vulnerability</h3>
+      <h3>Step 1: read what each scan tells you</h3>
       <ul>
-        <li><strong>Bypass the WAF to communicate directly with App01.example.com.</strong> The Nmap scan reached App01 directly: 80 and 443 are open and the service reports <code>nginx 1.18.0</code>, so the WAF is not filtering or stopping direct traffic to the web application.</li>
-        <li><strong>CDN/WAF</strong> having 80 and 443 open is expected, because it is the public front door.</li>
-        <li><strong>DBProd</strong> shows every port as filtered, so the scans give no direct path for SQL injection against it. Nothing in the output points to privilege escalation.</li>
-        <li><strong>Why not SSRF?</strong> SSRF means tricking a server into sending requests for the attacker, and a port scan does not show that. The two correct remediations would also not reliably stop it, because the requests would come from the trusted CDN.</li>
+        <li><strong>CDN/WAF (205.3.45.68):</strong> ports 80 and 443 are open and answer in 0.016 s. That is what a public front door should look like, so it is not a finding. MySQL (3306) is filtered, which is correct.</li>
+        <li><strong>App server (103.2.45.51):</strong> ports 80 and 443 are <em>also open to the same outside scanner</em> and the service banner is <code>nginx 1.18.0</code> (slower reply, 0.341 s, because it is a different host). This is the key observation: the origin server accepts connections from anywhere, not just from the CDN/WAF, so a visitor can send requests straight to this IP and skip every WAF rule, rate limit and filter.</li>
+        <li><strong>DB server (103.1.45.50):</strong> 80, 443 and 3306 are all <em>filtered</em>, meaning a firewall drops the probes. That is the correct, isolated state for a database.</li>
       </ul>
-      <h3>Remediation</h3>
-      <p>The WAF is being bypassed, so the goal is to stop direct traffic from reaching the application in the first place.</p>
+      <h3>Step 2: the vulnerability, option by option</h3>
       <ul>
-        <li><strong>Restrict direct communications to App01 to only approved components</strong>, such as the CDN/WAF address ranges. Visitors then have to go through the WAF, where their requests are inspected for malicious content.</li>
-        <li><strong>Require an additional authentication header value between the CDN and App01</strong> so App01 only responds to requests that came through the CDN/WAF.</li>
-        <li>Throttling the CDN does not stop a bypass, changing ports only hides services, MySQL already shows as filtered, and an intrusion detection system detects activity without closing the path.</li>
+        <li><strong>Bypass the WAF to communicate directly with App01 (correct).</strong> It is the only option that the scan output proves: App01 is reachable on its own public address.</li>
+        <li><strong>Privilege escalation on App01 (wrong).</strong> Escalation needs an existing foothold on the host. A port scan shows no foothold.</li>
+        <li><strong>SQL injection against DBProd (wrong).</strong> SQL injection is sent through a web application, not at a database host, and every DBProd port is filtered, so there is nothing to send it to.</li>
+        <li><strong>SSRF against App01 from the CDN (wrong).</strong> SSRF needs an application feature that fetches a URL chosen by the user. Port scan output cannot show that, and nothing in it mentions such a feature.</li>
+      </ul>
+      <h3>Step 3: the two remediations, and why they are correct</h3>
+      <ul>
+        <li><strong>Restrict direct communications to App01 to only approved components.</strong> This is a network control (firewall or security-group allow list) that accepts ports 80/443 only from the CDN/WAF address ranges. A direct request from the Internet is then dropped, so the only path left runs through the WAF.</li>
+        <li><strong>Require an additional authentication header value between the CDN and App01.</strong> The CDN adds a secret header to every request it forwards, and App01 rejects any request without it. This is an application-layer check that still works if an attacker learns or spoofs an allowed address.</li>
+        <li>The two work together: one blocks the path, the other proves the request really came through the WAF.</li>
+      </ul>
+      <h3>Why the other four remediations are wrong</h3>
+      <ul>
+        <li><strong>Throttle concurrent connections to the CDN:</strong> limits abuse of the CDN, but a request sent directly to App01 never touches the CDN.</li>
+        <li><strong>Change the default web ports on App01:</strong> only hides the service. A full-range Nmap scan finds the new port and the bypass remains.</li>
+        <li><strong>Change the MySQL port on DBProd:</strong> the database is already filtered, so it is not the problem, and a new port is obscurity rather than protection.</li>
+        <li><strong>Host-based intrusion detection on App01:</strong> detects activity after it happens but does not close the open path.</li>
       </ul>`
   },
 
@@ -1223,7 +1271,7 @@ let questions = [
     scenario: [
       "A penetration tester is performing reconnaissance for a web application assessment. Upon investigation, the tester reviews the robots.txt file for items of interest.",
       "<strong>Instructions:</strong> Select the tool the penetration tester should use for further investigation. Select the three entries in the robots.txt file that the penetration tester should recommend for removal.",
-      "If at any time you would like to bring back the initial state of the simulation, please click the <strong>Reset</strong> button."
+      "If at any time you would like to bring back the initial state of the simulation, please click the <strong>Reset All</strong> button."
     ],
     url: "http://example.com/robots.txt",
     listPrompt: "Select the three robots.txt entries the penetration tester should recommend for removal:",
@@ -1255,16 +1303,29 @@ let questions = [
       answer: "WPScan"
     },
     explain: `
-      <h3>Entries to remove</h3>
+      <h3>Why robots.txt matters</h3>
       <ul>
-        <li><strong>13: <code>Disallow: /admin</code></strong>, <strong>14: <code>Disallow: /wp-admin</code></strong> and <strong>18: <code>Disallow: /wp-login.php</code></strong> point anyone who reads the file to the administration and login pages.</li>
-        <li><code>Disallow</code> only asks crawlers to stay away. It does not block access, so these pages also need protection such as MFA, rate limiting and IP restrictions.</li>
-        <li>The other lines are crawler names, crawl delays and ordinary site paths, which are much less sensitive.</li>
+        <li>robots.txt is a public file that asks well-behaved crawlers to stay out of certain paths. It is not access control, and anyone can read it. A <code>Disallow</code> line therefore <em>advertises</em> the path to an attacker. Entries that name sensitive areas should be removed from the file and protected properly instead.</li>
       </ul>
-      <h3>Tool</h3>
+      <h3>The three entries to remove</h3>
       <ul>
-        <li><strong>WPScan:</strong> <code>/wp-admin</code> and <code>/wp-login.php</code> indicate WordPress, and WPScan checks WordPress core, plugins, themes and users.</li>
-        <li>Mimikatz extracts Windows credentials, SQLmap tests for SQL injection (nothing here points to it) and Brakeman reviews Ruby on Rails source code.</li>
+        <li><strong>13: <code>Disallow: /admin</code></strong> reveals that an administration area exists and where it is.</li>
+        <li><strong>14: <code>Disallow: /wp-admin</code></strong> reveals the WordPress dashboard path and, because of that name, the fact that the site runs WordPress.</li>
+        <li><strong>18: <code>Disallow: /wp-login.php</code></strong> reveals the WordPress login page, the target for password guessing.</li>
+        <li>Removing the lines does not secure the pages. They still need MFA, rate limiting, IP restrictions or a non-default location.</li>
+      </ul>
+      <h3>Why the other 15 lines stay</h3>
+      <ul>
+        <li><strong>1 <code>User-agent: *</code>, 4 <code>acunetix</code>, 7 <code>Baidu</code>, 9 <code>Slurp</code>, 12 <code>Comptia</code>:</strong> these only say which crawler the following rules apply to. They are not paths.</li>
+        <li><strong>5, 8, 10, 15 <code>crawl-delay</code>:</strong> ask a crawler to wait between requests. They expose nothing about the site's structure.</li>
+        <li><strong>2 <code>/search</code>, 3 <code>/search/about</code>, 6 <code>/search/static</code>, 11 <code>/sdch</code>, 16 <code>/groups</code>, 17 <code>/?hl=</code>:</strong> ordinary public content, static files and a language parameter. Keeping crawlers out of them is normal and reveals nothing sensitive.</li>
+      </ul>
+      <h3>Which tool to use next</h3>
+      <ul>
+        <li><strong>WPScan (correct):</strong> <code>/wp-admin</code> and <code>/wp-login.php</code> identify WordPress. WPScan is the WordPress scanner: it detects the version, plugins and themes, finds known vulnerabilities and enumerates users.</li>
+        <li><strong>Mimikatz (wrong):</strong> dumps credentials from Windows memory. That is post-exploitation, and nothing here involves Windows.</li>
+        <li><strong>SQLmap (wrong):</strong> automates SQL injection. No parameter or database clue appears in the file.</li>
+        <li><strong>Brakeman (wrong):</strong> a static analyzer for Ruby on Rails source code. The paths point to WordPress (PHP), and you do not have source code.</li>
       </ul>`
   },
 
@@ -1353,20 +1414,39 @@ let questions = [
       ]
     },
     explain: `
-      <h3>Part 1: getting in</h3>
+      <h3>Part 1: choosing the command to get in</h3>
       <ul>
-        <li>Only 22, 80 and 445 are open. Telnet, rpcbind and RDP are closed, so the commands aimed at them cannot work.</li>
-        <li><code>enum4linux</code> returned the user <code>lowpriv</code>, so <strong>Hydra against SSH</strong> with that name and a weak-password list is the best choice.</li>
+        <li><strong>Read the Nmap states first.</strong> Open: 22 (ssh), 80 (http), 445 (samba). Closed: 23 (telnet), 111 (rpcbind), 3389 (rdp). A brute-force tool can only work against an open service.</li>
+        <li><strong>enum4linux -S</strong> lists the accounts on the host. Names such as <code>games</code>, <code>bind</code>, <code>proxy</code>, <code>syslog</code>, <code>www-data</code>, <code>news</code> and <code>nobody</code> are system accounts that normally cannot log in. <code>root</code> and <code>lowpriv</code> are the two worth attacking, and <code>lowpriv</code> is the realistic one because it is an ordinary user.</li>
+        <li><strong>Correct: <code>hydra -l lowpriv -P 500-worst-passwords.txt -t 4 ssh://192.168.10.2:22</code>.</strong> <code>-l</code> is the single login name, <code>-P</code> the password list, <code>-t 4</code> four parallel tasks, and <code>ssh://...:22</code> the open service. Every part matches what the scans found.</li>
+        <li><strong><code>ncrack ... -p telnet</code> (wrong):</strong> aims at telnet, which is closed.</li>
+        <li><strong><code>crowbar -b rdp ... -u administrator</code> (wrong):</strong> aims at RDP, which is closed, with an account (<code>administrator</code>) that enum4linux did not list.</li>
+        <li><strong><code>medusa ... -u admin -M rpcbind</code> (wrong):</strong> aims at rpcbind, which is closed, with an account (<code>admin</code>) that was not found. rpcbind is also not a service you log in to with a password.</li>
       </ul>
-      <h3>Part 2: escalating</h3>
+      <h3>Part 2: reading each command's output</h3>
       <ul>
-        <li>The SUID search shows that <code>/bin/cp</code> runs as root. A copy of <code>/etc/passwd</code> with an extra UID 0 account can therefore be copied over the original.</li>
-        <li>Appending straight to <code>/etc/passwd</code> fails for a normal user, <code>net user</code> is a Windows command, and the last two options do not raise privileges.</li>
+        <li><code>find / -perm -2 -type f</code> (world-writable files): only <code>/var/tmp/session.lock</code> and <code>/var/www/html/uploads/cache.tmp</code>. Neither is a script or configuration file that root runs, so this gives no escalation path.</li>
+        <li><code>cat /etc/fstab</code>: only the root file system and swap. There is no NFS mount, so there is no <code>no_root_squash</code> option to abuse or remove.</li>
+        <li><code>find / -perm -u=s -type f</code> (SUID files): <code>mount</code>, <code>su</code>, <code>passwd</code> and <code>sudo</code> are normally SUID root. <strong><code>/bin/cp</code> is not.</strong> A SUID-root <code>cp</code> copies files as root, so any user can overwrite a protected file.</li>
+        <li><code>grep "/bin/bash" /etc/passwd</code>: only <code>root</code> and <code>lowpriv</code> have a login shell, which confirms <code>lowpriv</code> as the account in use.</li>
+        <li><code>cut -d':' -f1 /etc/passwd</code>: just the list of account names, with no escalation value.</li>
       </ul>
-      <h3>Remediation</h3>
+      <h3>Part 2: the escalation commands</h3>
       <ul>
-        <li><strong>Remove the SUID bit from cp</strong> to close the escalation path.</li>
-        <li><strong>Strengthen the lowpriv password</strong> to close the way in.</li>
+        <li><strong>Correct set (perl, cat, echo, cp).</strong> <code>perl -le 'print crypt("password","AA")'</code> creates a password hash (<code>AA6tQYSfGxd/A</code>). The next two commands copy <code>/etc/passwd</code> to <code>/tmp</code> and append a new account <code>root2</code> with UID 0 and that hash. <code>cp /tmp/passwd /etc/passwd</code> then overwrites the real file, and it works because <code>cp</code> is SUID root. Logging in as <code>root2</code> gives root.</li>
+        <li><strong><code>openssl passwd</code> and <code>&gt;&gt; /etc/passwd</code> (wrong):</strong> the hash is valid, but <code>lowpriv</code> cannot write directly to <code>/etc/passwd</code>. The correct set avoids this by letting the SUID <code>cp</code> do the write.</li>
+        <li><strong><code>net user</code> / <code>net localgroup</code> into <code>backup.sh</code> (wrong):</strong> those are Windows commands, and writing them into a user's own file does not run anything as root.</li>
+        <li><strong><code>./ /tmp/scripts/exploithost.sh</code> (wrong):</strong> runs a script that was never shown to exist, and the command is malformed.</li>
+        <li><strong><code>netcat -e 22</code> and <code>tcpdump</code> (wrong):</strong> netcat is given a port instead of a program, and tcpdump only captures packets (and itself needs root).</li>
+      </ul>
+      <h3>Part 2: the remediations</h3>
+      <ul>
+        <li><strong>Remove the SUID bit from cp (correct):</strong> <code>chmod u-s /bin/cp</code> removes the escalation path.</li>
+        <li><strong>Strengthen the lowpriv password (correct):</strong> the way in was a guessable password found with a worst-passwords list.</li>
+        <li><strong>Remove no_root_squash from fstab (wrong):</strong> fstab shows no NFS entry.</li>
+        <li><strong>Make the backup script not world-writeable (wrong):</strong> the world-writable search found no backup script.</li>
+        <li><strong>Encrypt /etc/passwd (wrong):</strong> the file has to stay readable so the system can map user names to IDs. Password hashes belong in <code>/etc/shadow</code>.</li>
+        <li><strong>Update SSH to the latest version (wrong):</strong> the attack was a weak password, not a flaw in the SSH software.</li>
       </ul>`
   },
   /* ---------------- PBQ 7: browser review (certificate / source / cookies) ---------------- */
@@ -1385,21 +1465,28 @@ let questions = [
     srcAnswer: [10, 20, 23],   // lines 11, 21 and 24
     srcNeutral: [9, 11],        // script open/close tags: no points, no penalty
     explain: `
-      <h3>Highest vulnerability: the source</h3>
+      <h3>The source: the highest vulnerability</h3>
       <ul>
-        <li><strong>Line 11</strong> writes part of the page address straight into the page with <code>document.write</code>. This is DOM-based cross-site scripting: an attacker can put script into a link and have it run in the victim's browser. (The listing spells one property <code>herf</code>; read it as <code>href</code>.)</li>
-        <li><strong>Lines 21 and 24</strong> are comments that expose the values <code>admin</code> and <code>password</code>. Anyone who views the source can try them. The page does not prove they work, so report them and test only if the scope allows.</li>
+        <li><strong>Line 11 (correct).</strong> <code>document.write(...document.location.herf.substring(...))</code> takes part of the page address and writes it straight into the page. That is DOM-based cross-site scripting: an attacker puts script into a link, and it runs in the victim's browser when the page builds itself from the address. (The listing spells one property <code>herf</code>; read it as <code>href</code>.)</li>
+        <li><strong>Line 21 (correct).</strong> A commented-out username field with <code>value="admin"</code>. Comments are delivered to every visitor, so a leftover credential is exposed to anyone who views the source.</li>
+        <li><strong>Line 24 (correct).</strong> A commented-out password field with <code>value="password"</code>. Together with line 21 it gives a ready-made login to try. The page cannot prove the values work, so report them and test only if the scope allows.</li>
+        <li><strong>Lines 10 and 12</strong> are the opening and closing script tags around line 11. Selecting them is fine, and they cost nothing.</li>
+        <li><strong>Why the other lines lose a point:</strong> line 9 holds a CSRF token (a protection, not a leak), line 14 contains a typo (<code>&lt;from</code>) and lines 15 to 19 are layout. Lines 20 and 23 are the live inputs with empty values, and nothing is exposed there.</li>
+        <li><strong>Remediation:</strong> remove or safely rewrite the <code>document.write</code> script (use <code>textContent</code> and encode the value), delete the commented-out login fields and change those credentials if they are real.</li>
       </ul>
-      <h3>Remediation</h3>
+      <h3>Why the certificate is not the highest finding</h3>
       <ul>
-        <li>Remove the <code>document.write</code> script, or encode the value and write it safely, and delete the commented-out login fields. If the credentials are real, change them.</li>
-        <li>Selecting lines 10 and 12 (the script tags) as well is fine. Any other line loses a point.</li>
+        <li>The certificate is for <code>*.company.org</code> and is valid from 7/18/2016 to 7/19/2018. The cookie timestamps (<code>1508266963</code>) are October 17, 2017, so the site was captured about nine months before expiry. It is not expired.</li>
+        <li>For reference, a certificate that really had expired is fixed in this order: generate a Certificate Signing Request, submit it to the CA, then install the re-issued certificate. Removing the certificate from the server would only break HTTPS.</li>
       </ul>
-      <h3>Why not the certificate or cookies?</h3>
+      <h3>Why the cookies are not the highest finding</h3>
       <ul>
-        <li>The certificate for <code>*.company.org</code> is valid from 7/18/2016 to 7/19/2018. The timestamps in the cookies date this capture to <strong>October 17, 2017</strong>, so it had not expired yet. It should still be renewed before it does.</li>
-        <li>The session cookie shows no HttpOnly, Secure or SameSite setting. That is worth fixing and makes script injection more damaging, but the injection and exposed login values come first.</li>
-        <li>The task asks you to remediate only the highest vulnerability, so changing the certificate or cookies loses a point. Some answer keys in circulation pick the certificate renewal steps instead.</li>
+        <li>The cookie list does not show HttpOnly or Secure flags for <code>ASP.NET_SessionId</code>, so those settings cannot be confirmed from this view. Even if they are missing, that makes the XSS in line 11 worse (script could read the cookie) but is not a more serious flaw by itself.</li>
+        <li>The other cookies (<code>__utma</code>, <code>__utmb</code>, <code>__utmz</code> and similar) are Google Analytics tracking cookies. Their long expiry dates are normal and not sensitive.</li>
+      </ul>
+      <h3>Scoring note</h3>
+      <ul>
+        <li>The task asks you to remediate only the highest vulnerability, so selecting items on the certificate or cookies tab loses a point. Some answer keys in circulation pick the certificate renewal steps instead.</li>
       </ul>`
   }
   ,
@@ -1420,22 +1507,64 @@ let questions = [
     indent: [0, 0, 4, 8],
     answer: ["python", "list", "loop", "portscan"],
     explain: `
-      <h3>Which language?</h3>
-      <ul><li>The fixed code uses <code>import socket</code>, <code>def</code> and <code>if __name__ == '__main__':</code>, so the script is Python. It starts with <strong><code>#!/usr/bin/python</code></strong>. The Ruby and Bash interpreter lines would hand the file to the wrong program.</li></ul>
-      <h3>The port list</h3>
-      <ul><li><strong><code>ports = [21, 22]</code></strong> is a Python list. <code>export $PORTS = 21, 22</code> is shell-style and <code>{:ports =&gt; 21 :ports =&gt; 22}</code> is Ruby hash syntax.</li></ul>
-      <h3>The scanning loop</h3>
-      <ul><li><strong><code>for port in ports:</code></strong> loops over the list and uses the same <code>port</code> variable that the <code>try</code> block connects to. It reports OPEN, TIMEOUT or CLOSED. <code>$PORT</code>, braces and <code>self .ports</code> are not valid Python.</li></ul>
-      <h3>Calling the function</h3>
-      <ul><li><strong><code>port_scan(sys.argv[1], ports)</code></strong> matches the function name in <code>def port_scan(ip, ports):</code> and passes the target IP from the command line. <code>run_scan</code> and <code>exec_scan</code> are never defined.</li></ul>
+      <h3>Box 1, the interpreter line: <code>#!/usr/bin/python</code></h3>
+      <ul>
+        <li>The fixed code already contains <code>import socket</code>, <code>def port_scan(ip, ports):</code>, a colon after every block header and <code>if __name__ == '__main__':</code>. All of that is Python syntax, so the file must start with the Python interpreter line.</li>
+        <li><code>#!/usr/bin/ruby</code> and <code>#!/usr/bin/bash</code> would hand the file to a different interpreter, which could not parse these lines.</li>
+      </ul>
+      <h3>Box 2, the port list: <code>ports = [21, 22]</code></h3>
+      <ul>
+        <li>A Python list in square brackets, assigned to the name <code>ports</code> that the function and the call both use. It scans FTP (21) and SSH (22).</li>
+        <li><code>export $PORTS = 21, 22</code> is shell style (a <code>$</code> variable and <code>export</code>), and <code>{:ports =&gt; 21 :ports =&gt; 22}</code> is Ruby hash syntax. Neither is valid Python.</li>
+      </ul>
+      <h3>Box 3, the scanning loop: <code>for port in ports:</code></h3>
+      <ul>
+        <li>It visits each item in <code>ports</code> and stores it in the variable <code>port</code>, which is the same name used by <code>s.connect((ip, port))</code>. The <code>try</code> block then handles three outcomes: a successful connection prints OPEN, <code>socket.timeout</code> (no reply within the 2-second timeout) prints TIMEOUT, and <code>socket.error</code> (connection refused) prints CLOSED. <code>finally</code> closes the socket.</li>
+        <li><code>for $PORT in $PORTS:</code> mixes shell variables into Python, and the variable it creates (<code>$PORT</code>) does not match the <code>port</code> used inside. <code>self .ports { ... }</code> is not a Python loop, and the options with <code>except socket.timeout</code> but no colon are syntax errors.</li>
+      </ul>
+      <h3>Box 4, calling the function: <code>port_scan(sys.argv[1], ports)</code></h3>
+      <ul>
+        <li>It matches the function that was defined, <code>port_scan(ip, ports)</code>. <code>sys.argv[1]</code> is the first argument typed on the command line, the target IP, and the guard above it has already checked that an argument was supplied.</li>
+        <li><code>exec_scan(...)</code> and <code>run_scan(...)</code> are never defined, so Python would raise a <code>NameError</code>. <code>$PORTS</code> is not a Python variable either.</li>
+      </ul>
       <h3>A flaw to know about</h3>
-      <ul><li>The script creates one socket before the loop but closes it after the first port, so every later port is reported as CLOSED. In a real script, create the socket and set its timeout <em>inside</em> the loop.</li></ul>`
+      <ul>
+        <li>The socket is created once, before the loop, and closed inside it, so after the first port every later <code>connect</code> fails and is reported as CLOSED. In a real script, create the socket and set its timeout <em>inside</em> the loop.</li>
+      </ul>`
   }
 ];
 
 /* ============================================================
    TYPE: table (Q1)
 ============================================================ */
+const TABLE_DETAIL = [
+  { type: "<code>$( )</code> is shell command substitution: the shell runs <code>whoami</code> first and puts its output into the command. Shell symbols ($, backticks, ;, |) in a parameter point to command injection. There are no SQL keywords and no HTML, so it is not SQL injection or XSS.",
+    fix: "Sanitizing <code>' : $ { } ( )</code> removes or escapes the characters that start substitution, so the value stays plain text. Parameterized queries only protect SQL, and blocking external calls does not stop commands that run locally." },
+  { type: "<code>%3e%3c</code> decode to <code>&gt;&lt;</code>. The leading quote and <code>&gt;</code> break out of the current HTML attribute and tag, and the new <code>&lt;img&gt;</code> runs script through <code>onerror</code>. It travels in the request (the <code>search</code> parameter) and the server echoes it back, which makes it reflected. Nothing is stored, so it is not stored XSS.",
+    fix: "Sanitize and output-encode <code>\" ' &lt; : &gt; -</code>, the characters used to leave the HTML context. Encoded, the payload prints as harmless text." },
+  { type: "<code>%2fetc%2fpasswd</code> decodes to <code>/etc/passwd</code>, a file on the same server, and <code>%00</code> is a null byte used to cut off an extension the application might add. Asking for a local file through a parameter is local file inclusion. For remote file inclusion the value would be a URL to another host.",
+    fix: "Sanitizing <code>.. \\ /</code> and sandboxing the requests blocks directory traversal and keeps file access inside an approved folder, so <code>/etc/passwd</code> can never be requested." },
+  { type: "The payload sits after <code>#</code>. Browsers never send the fragment to the server, so only client-side JavaScript that reads <code>location.hash</code> and writes it into the page can run it. That makes it DOM-based. Reflected XSS would arrive in the query string and be echoed by the server.",
+    fix: "The same character set as other XSS, <code>\" ' &lt; : &gt; -</code>, applied in the browser code, ideally by inserting the value with <code>textContent</code> instead of <code>innerHTML</code>." },
+  { type: "The backticks make the shell run <code>ping -c 10 localhost</code> inside the host name before the outer command. A deliberate 10-ping delay is a common time-based test for command injection.",
+    fix: "Sanitizing <code>' : $ { } ( )</code> and backticks in the host name stops the shell from treating part of it as a command." },
+  { type: "The <code>redir</code> parameter holds a full URL to another site. If the application sends the user there, an attacker can send a trusted-looking link that lands on a malicious page. No code runs on the server; the harm is redirecting users (phishing).",
+    fix: "Preventing external calls means only allowing redirects to approved internal paths or allow-listed domains, and rejecting an absolute URL to any other host." },
+  { type: "<code>';</code> ends the original string and statement, and <code>waitfor delay '00:00:20'</code> is a second T-SQL statement (Microsoft SQL Server). Several statements in a row are stacked queries. A 20-second delay in the response confirms the injection, and <code>--</code> comments out the rest.",
+    fix: "Parameterized queries send the value separately from the SQL text, so the database treats <code>'</code> and <code>;</code> as data and never as syntax. That closes the whole class of SQL injection." },
+  { type: "<code>UNION SELECT</code> adds a second query to the first. The <code>null, null</code> placeholders match the original column count, and <code>@@version</code> returns the database version inside the normal results. The UNION keyword identifies it.",
+    fix: "Parameterized queries, for the same reason as above: the injected <code>UNION</code> text can never become part of the query." },
+  { type: "Converting text (<code>@@version</code>) to an integer fails, and SQL Server prints the text in the error message. Forcing an error that reveals data is error-based SQL injection.",
+    fix: "Parameterized queries stop the injected expression from being executed. Hiding detailed error messages helps as well, but the real fix is the parameterized query." },
+  { type: "The file parameter is given a URL to the attacker's server (<code>shell.txt</code>). If the application includes it, the attacker's code runs. A local inclusion would use a path on the same server.",
+    fix: "Preventing external calls (for example turning off remote includes) stops the server from loading a file from another host." }
+];
+const TABLE_LEGEND = "<h3>What each remediation does</h3><ul>" +
+  "<li><strong>Parametrized queries</strong>: keep user input out of the SQL text. This is the fix for all three SQL injection types.</li>" +
+  "<li><strong>Preventing external calls</strong>: stop the application from following or fetching addresses on other hosts. This is the fix for URL redirects and remote file inclusion.</li>" +
+  "<li><strong>Input sanitization .. \\ / and sandbox</strong>: block path traversal and confine file access. This is the fix for local file inclusion.</li>" +
+  "<li><strong>Input sanitization ' : $ { } ( )</strong>: strip shell and expression characters. This is the fix for command injection.</li>" +
+  "<li><strong>Input sanitization \" ' &lt; : &gt; -</strong>: encode the characters that break out of HTML. This is the fix for reflected and DOM-based XSS.</li></ul>";
 function bodyTable(q, st, stage) {
   const sec = el("div", "section table-q");
   sectionHead(sec, q.caption, "Select the vulnerability type and remediation for each payload.");
@@ -1467,7 +1596,7 @@ function bodyTable(q, st, stage) {
   { const rb = actionsRow.querySelectorAll("button")[2]; if (rb) rb.textContent = "Reset All"; }
   sec.appendChild(actionsRow);
   const safe = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const analysisHtml = "<ul>" + q.rows.map(r => `<li><strong><code>${safe(r.payload)}</code></strong><br>${r.vuln}. Remediation: ${safe(r.remed)}<br>${r.why}</li>`).join("") + "</ul>";
+  const analysisHtml = "<ul>" + q.rows.map((r, i) => { const d = TABLE_DETAIL[i] || {}; return `<li><strong><code>${safe(r.payload)}</code></strong><br><em>Attack type: ${r.vuln}.</em> ${d.type || r.why}<br><em>Remediation: ${safe(r.remed)}.</em> ${d.fix || ""}</li>`; }).join("") + "</ul>" + TABLE_LEGEND;
   const analysisBox = buildAnalysis(analysisHtml);
   sec.appendChild(analysisBox);
   stage.appendChild(sec);
@@ -1512,8 +1641,26 @@ function bodyTable(q, st, stage) {
 /* ============================================================
    TYPE: match — task-to-tool table
 ============================================================ */
+const MATCH_DETAIL = [
+  { clue: "\u201cPublic search engines\u201d and \u201cwithout touching the target\u201d make this passive OSINT, and the targets are e-mail addresses plus subdomains.",
+    vs: "Amass also finds subdomains but does not collect e-mail addresses. Shodan and Censys index devices, not people. dig and whois answer one DNS or registration question each. Nmap, Nikto and WPScan send traffic to the target, so they are active." },
+  { clue: "A, MX and TXT are DNS record types, and \u201cfrom a specific DNS server\u201d is the <code>@server</code> syntax (<code>dig @8.8.8.8 example.com MX</code>).",
+    vs: "whois returns registration data, not DNS records. Amass maps subdomains, and Nmap scans ports. Shodan and Censys show what they have already collected and do not let you choose a resolver." },
+  { clue: "Registrar, registration date and abuse contact are all fields of a domain registration record.",
+    vs: "dig returns DNS records, not registration details. Shodan and Censys describe services on IP addresses. theHarvester and Amass look for hosts and e-mail addresses, not the registrar." },
+  { clue: "\u201cOpen ports, services and versions\u201d is exactly what a port scan with version detection (<code>nmap -sV</code>) reports.",
+    vs: "Shodan and Censys only show data collected earlier by someone else, not a live scan of your hosts. Nikto and WPScan test web applications, not every port. dig and whois do not touch ports." },
+  { clue: "\u201cWithout scanning them yourself\u201d means searching a database of previously collected banners. Shodan is a search engine for exactly that, and it also indexes IoT and industrial devices.",
+    vs: "Censys works the same way, so it is also accepted here. Nmap would scan the target directly (active). theHarvester gathers e-mails and hosts, not device banners." },
+  { clue: "A site \u201cyou have confirmed runs WordPress\u201d plus plugins, themes and users points to the WordPress-specific scanner.",
+    vs: "Nikto checks the web server in general and does not enumerate WordPress users or plugins in depth. Nmap lists ports, and dig and whois are not web tools." },
+  { clue: "\u201cThousands of known dangerous files, outdated software and misconfigurations\u201d describes a general web-server vulnerability scanner.",
+    vs: "WPScan is limited to WordPress. Nmap finds ports and services but does not test for dangerous files. Shodan and Censys do not test anything. Amass and theHarvester are for discovery, not testing." },
+  { clue: "\u201cLarge map of subdomains\u201d built from \u201cpassive sources with DNS brute forcing\u201d is the description of Amass.",
+    vs: "theHarvester collects subdomains passively but does not brute force DNS and is stronger for e-mail addresses. dig only queries names you already know, and Nmap does not discover subdomains." }
+];
 function bodyMatch(q, st, stage) {
-  const sec = el("div", "section");
+  const sec = el("div", "section match-q");
   sectionHead(sec, q.title, "Select the single most appropriate tool for each task.");
   const wrap = el("div", "table-wrap");
   const table = el("table", "pbq");
@@ -1530,7 +1677,7 @@ function bodyMatch(q, st, stage) {
   table.appendChild(tbody); wrap.appendChild(table); sec.appendChild(wrap);
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
   sec.appendChild(actionsRow);
-  const analysisHtml = "<ul>" + q.rows.map(r => `<li><strong>${r.answer}</strong> — ${r.why}</li>`).join("") + "</ul>";
+  const analysisHtml = "<ul>" + q.rows.map((r, i) => { const d = MATCH_DETAIL[i] || {}; return `<li><strong>${r.answer}</strong> \u2014 ${r.why}${d.clue ? `<br><em>Clue in the task:</em> ${d.clue}` : ""}${d.vs ? `<br><em>Why not the other tools:</em> ${d.vs}` : ""}</li>`; }).join("") + "</ul>";
   const analysisBox = buildAnalysis(analysisHtml); sec.appendChild(analysisBox);
   stage.appendChild(sec);
   function clearFeedback() { sec.querySelectorAll(".cell-select").forEach(s => s.classList.remove("correct", "wrong")); sec.querySelectorAll(".row-fb").forEach(f => { f.textContent = ""; f.className = "row-fb"; }); pill.classList.remove("show", "full", "partial"); analysisBox.classList.remove("show"); }
@@ -1538,7 +1685,7 @@ function bodyMatch(q, st, stage) {
     let pts = 0;
     [...tbody.children].forEach((tr, i) => {
       const s = tr.children[1].querySelector("select"), fb = tr.children[1].querySelector(".row-fb");
-      const ok = s.value === q.rows[i].answer;
+      const ok = s.value === q.rows[i].answer || (q.rows[i].alt || []).includes(s.value);
       s.classList.remove("correct", "wrong"); s.classList.add(ok ? "correct" : "wrong");
       if (ok) pts++; fb.textContent = ok ? "Correct" : "Incorrect"; fb.className = "row-fb " + (ok ? "good" : "bad");
     });
@@ -1664,7 +1811,7 @@ function bodyMulti(q, st, stage) {
 /* ============================================================
    TYPE: sim (Q4) — network diagram + Nmap + vuln/remediation tabs
 ============================================================ */
-const SIM_DIAGRAM = `<svg viewBox="0 0 530 420" role="group" aria-label="Network diagram: pentester workstation, CDN/WAF, app server and database server"><path fill="#b9dcf8" d="M262 140C262 118 282 106 300 111C300 78 333 54 366 63C386 36 436 42 446 82C458 62 492 62 497 88C514 82 530 96 530 112V140Z"/><text x="285" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#2fd6a6">PENTESTER WORKSTATION</text><path fill="#15171c" d="M20 27Q20 22 26 21L138 12Q144 12 146 17L178 130L56 146Z"/><path fill="#6ff3fb" d="M29 30L136 21L166 123L61 137Z"/><path fill="#b9fbff" opacity=".55" d="M29 30L84 25L61 137Z"/><path fill="#23262d" d="M56 146L178 130L272 141Q276 144 270 147L132 168Q124 169 118 165Z"/><path fill="#0b0c0f" d="M56 146L118 165Q124 169 132 168L270 147V153L134 176Q124 178 116 172L56 154Z"/><path fill="#4a505c" d="M92 148L180 136L226 142L132 156Z"/><path fill="#343943" d="M146 159L178 154L192 157L160 162Z"/><g fill="none" stroke="#2fd6a6" stroke-width="9" stroke-linejoin="round"><path d="M56 160H36V315H62"/><path d="M240 315H262"/><path d="M370 315H392"/></g><path fill="#2fd6a6" d="M58 301L77 315L58 329ZM258 301L278 315L258 329ZM388 301L408 315L388 329Z"/><text x="155" y="196" text-anchor="middle" font-size="18" font-weight="800" fill="#f7a400">CDN NETWORK</text><text x="394" y="196" text-anchor="middle" font-size="18" font-weight="800" fill="#0a86f0">PRODUCTION NETWORK</text><g class="hot" data-node="cdn" role="button" tabindex="0" aria-label="CDN/WAF: view Nmap scan"><rect class="hit" x="80" y="208" width="150" height="208" rx="10"/><text x="155" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#f7a400">CDN/WAF</text><g fill="#fff" stroke="#f7a400" stroke-width="4.5" stroke-linejoin="round"><rect x="82" y="244" width="146" height="142" rx="9"/><path fill="none" d="M82 272.5h146M82 301h146M82 329.5h146M82 358h146M130 244v28.5M180 244v28.5M106 272.5V301M156 272.5V301M204 272.5V301M130 301v28.5M180 301v28.5M106 329.5V358M156 329.5V358M204 329.5V358M130 358v28M180 358v28"/></g><text x="155" y="408" text-anchor="middle" font-size="13" font-weight="600" fill="#f7a400">CDN.example.com</text></g><g class="hot" data-node="app" role="button" tabindex="0" aria-label="App server: view Nmap scan"><rect class="hit" x="264" y="208" width="124" height="208" rx="10"/><text x="325" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#0a86f0">App server</text><rect x="292" y="246" width="66" height="140" rx="9" fill="#fff" stroke="#0a86f0" stroke-width="5"/><path d="M307 270h36M307 288h36M307 306h36" stroke="#0a86f0" stroke-width="6" stroke-linecap="round"/><circle cx="325" cy="353" r="15" fill="none" stroke="#0a86f0" stroke-width="5"/><text x="325" y="408" text-anchor="middle" font-size="13" font-weight="600" fill="#0a86f0">App01.example.com</text></g><g class="hot" data-node="db" role="button" tabindex="0" aria-label="DB server: view Nmap scan"><rect class="hit" x="394" y="208" width="132" height="208" rx="10"/><text x="460" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#0a86f0">DB server</text><rect x="427" y="246" width="66" height="140" rx="9" fill="#fff" stroke="#0a86f0" stroke-width="5"/><path d="M442 270h36M442 288h36M442 306h36" stroke="#0a86f0" stroke-width="6" stroke-linecap="round"/><circle cx="460" cy="353" r="15" fill="none" stroke="#0a86f0" stroke-width="5"/><text x="460" y="408" text-anchor="middle" font-size="13" font-weight="600" fill="#0a86f0">DBProd.example.com</text></g></svg>`;
+const SIM_DIAGRAM = `<svg viewBox="0 0 530 420" role="group" aria-label="Network diagram: pentester workstation, CDN/WAF, app server and database server"><path fill="#b9dcf8" d="M262 140C262 118 282 106 300 111C300 78 333 54 366 63C386 36 436 42 446 82C458 62 492 62 497 88C514 82 530 96 530 112V140Z"/><text x="285" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#2fd6a6">PENTESTER WORKSTATION</text><path fill="#15171c" d="M20 27Q20 22 26 21L138 12Q144 12 146 17L178 130L56 146Z"/><path fill="#6ff3fb" d="M29 30L136 21L166 123L61 137Z"/><path fill="#b9fbff" opacity=".55" d="M29 30L84 25L61 137Z"/><path fill="#23262d" d="M56 146L178 130L272 141Q276 144 270 147L132 168Q124 169 118 165Z"/><path fill="#0b0c0f" d="M56 146L118 165Q124 169 132 168L270 147V153L134 176Q124 178 116 172L56 154Z"/><path fill="#4a505c" d="M92 148L180 136L226 142L132 156Z"/><path fill="#343943" d="M146 159L178 154L192 157L160 162Z"/><g fill="none" stroke="#2fd6a6" stroke-width="9" stroke-linejoin="round"><path d="M56 160H36V315H62"/><path d="M240 315H262"/><path d="M370 315H392"/></g><path fill="#2fd6a6" d="M58 301L77 315L58 329ZM258 301L278 315L258 329ZM388 301L408 315L388 329Z"/><text x="155" y="196" text-anchor="middle" font-size="18" font-weight="800" fill="#f7a400">CDN NETWORK</text><text x="394" y="196" text-anchor="middle" font-size="18" font-weight="800" fill="#0a86f0">PRODUCTION NETWORK</text><g class="hot" data-node="cdn" role="button" tabindex="0" aria-label="CDN/WAF: view Nmap scan"><rect class="hit" x="80" y="208" width="150" height="208" rx="10"/><text x="155" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#f7a400">CDN/WAF</text><g fill="#fff" stroke="#f7a400" stroke-width="4.5" stroke-linejoin="round"><rect x="82" y="244" width="146" height="142" rx="9"/><path fill="none" d="M82 272.5h146M82 301h146M82 329.5h146M82 358h146M130 244v28.5M180 244v28.5M106 272.5V301M156 272.5V301M204 272.5V301M130 301v28.5M180 301v28.5M106 329.5V358M156 329.5V358M204 329.5V358M130 358v28M180 358v28"/></g><text x="155" y="408" text-anchor="middle" font-size="13" font-weight="600" fill="#f7a400">CDN.example.com</text></g><g class="hot" data-node="app" role="button" tabindex="0" aria-label="App server: view Nmap scan"><rect class="hit" x="264" y="208" width="124" height="208" rx="10"/><text x="325" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#0a86f0">App server</text><rect x="292" y="246" width="66" height="140" rx="9" fill="#fff" stroke="#0a86f0" stroke-width="5"/><path d="M307 270h36M307 288h36M307 306h36" stroke="#0a86f0" stroke-width="6" stroke-linecap="round"/><circle cx="325" cy="353" r="15" fill="none" stroke="#0a86f0" stroke-width="5"/><text x="325" y="408" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0a86f0">App01.example.com</text></g><g class="hot" data-node="db" role="button" tabindex="0" aria-label="DB server: view Nmap scan"><rect class="hit" x="394" y="208" width="132" height="208" rx="10"/><text x="460" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#0a86f0">DB server</text><rect x="427" y="246" width="66" height="140" rx="9" fill="#fff" stroke="#0a86f0" stroke-width="5"/><path d="M442 270h36M442 288h36M442 306h36" stroke="#0a86f0" stroke-width="6" stroke-linecap="round"/><circle cx="460" cy="353" r="15" fill="none" stroke="#0a86f0" stroke-width="5"/><text x="460" y="408" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0a86f0">DBProd.example.com</text></g></svg>`;
 
 function bodySim(q, st, stage) {
   const sec = el("div", "section sim-q");
@@ -2286,10 +2433,13 @@ function buildActions(onSubmit, onShow, onReset, selfToggle) {
     });
   } else showBtn.addEventListener("click", onShow);
   resetBtn.addEventListener("click", onReset);
-  if (practice) row.append(submitBtn, showBtn, pill);
+  if (practice) {
+    if (selfToggle) row.append(submitBtn, showBtn, pill);
+    else { resetBtn.textContent = "Reset All"; row.append(submitBtn, showBtn, resetBtn, pill); }
+  }
   else {
     // exam mode: no Submit / Show Answer (nothing is ever revealed); just a button that fully clears this question
-    resetBtn.textContent = "Reset Answer";
+    resetBtn.textContent = selfToggle ? "Reset Answer" : "Reset All";
     row.append(resetBtn, pill);
   }
   return { row, pill };
@@ -2442,7 +2592,8 @@ function bodyMcq(q, st, stage) {
 const BASE_QUESTIONS = questions.slice();
 let states = questions.map(q => freshState(q));
 let MODE = "practice";
-const EXAM_PASS = 80;
+const EXAM_PASS = 750;       // passing scaled score (scale 100-900)
+const SCORE_MIN = 100, SCORE_MAX = 900;
 const EXAM_MINUTES = 165;   // exam mode time limit
 const EXAM_PBQS = 5;        // random PBQs per exam, always shown first
 const EXAM_MCQS = 75;       // random multiple-choice questions per exam
@@ -2482,8 +2633,9 @@ function renderQuestion() {
   $("examCounterText").textContent = (current + 1) + " of " + questions.length;
   $("examFlagBtn").classList.toggle("flagged", flagged.has(current));
   $("prevBtn").disabled = current === 0;
-  $("nextBtn").disabled = current === questions.length - 1;
-  $("finishBtn").classList.toggle("on-last", current === questions.length - 1);
+  const lastQ = current === questions.length - 1;
+  $("nextBtn").disabled = lastQ && MODE !== "exam";
+  $("nextLabel").textContent = (lastQ && MODE === "exam") ? "Review" : "Next";
 
   $("briefTitle").firstChild && ($("briefTitle").firstChild.textContent = "");
   $("briefTitle").childNodes[0] ? ($("briefTitle").childNodes[0].nodeValue = q.title + " ") : null;
@@ -2644,6 +2796,7 @@ function askConfirm(title, text, okLabel, onOk) {
 $("cmCancel").addEventListener("click", () => $("cmOverlay").classList.remove("show"));
 
 function finishExam(timeUp) {
+  $("reviewOverlay").classList.remove("show");
   let pts = 0, max = 0, unanswered = 0;
   const doms = {};
   questions.forEach((q, i) => {
@@ -2652,13 +2805,14 @@ function finishExam(timeUp) {
     const d = q.type === "mcq" ? q.domain : "Performance-based questions";
     doms[d] = doms[d] || { pts: 0, max: 0 }; doms[d].pts += g.pts; doms[d].max += g.max;
   });
-  const pct = Math.round((pts / max) * 100), pass = pct >= EXAM_PASS;
+  const pct = Math.round((pts / max) * 100);
+  const scaled = Math.round(SCORE_MIN + (SCORE_MAX - SCORE_MIN) * (pts / max)), pass = scaled >= EXAM_PASS;
   hideExamChrome();
   $("rsTitle").textContent = timeUp ? "Time's up" : "Your score";
-  $("rsPct").textContent = pct + "%";
+  $("rsPct").textContent = scaled;
   $("rsVerdict").textContent = pass ? "PASS" : "NOT YET";
   $("rsVerdict").className = pass ? "pass" : "fail";
-  $("rsSub").textContent = `${pts} of ${max} points · passing target ${EXAM_PASS}% · ${unanswered} question${unanswered === 1 ? "" : "s"} unanswered · time used ${formatTimer(EXAM_MINUTES * 60 - timerSeconds)}`;
+  $("rsSub").textContent = `Scaled score on a ${SCORE_MIN}\u2013${SCORE_MAX} scale (${EXAM_PASS} is passing) · ${pts} of ${max} points (${pct}%) · ${unanswered} question${unanswered === 1 ? "" : "s"} unanswered · time used ${formatTimer(EXAM_MINUTES * 60 - timerSeconds)}`;
   const order = ["Performance-based questions"].concat(Object.keys(doms).filter(d => d !== "Performance-based questions"));
   $("rsDomains").innerHTML = "";
   order.filter(d => doms[d]).forEach(d => {
@@ -2670,7 +2824,7 @@ function finishExam(timeUp) {
   $("landingScreen").style.display = "none";
   $("resultsScreen").style.display = "block";
   window.scrollTo(0, 0);
-  if (window.gtag) gtag("event", "finish_exam", { page: "D332", score: pct, passed: pass, time_up: !!timeUp });
+  if (window.gtag) gtag("event", "finish_exam", { page: "D332", score: scaled, passed: pass, time_up: !!timeUp });
 }
 
 /* ---- practice setup: choose objectives and whether to include the simulations ---- */
@@ -2746,7 +2900,45 @@ $("examFlagBtn").addEventListener("click", () => {
   $("examFlagBtn").classList.toggle("flagged", flagged.has(current));
 });
 $("prevBtn").addEventListener("click", () => { if (current > 0) goTo(current - 1); });
-$("nextBtn").addEventListener("click", () => { if (current < questions.length - 1) goTo(current + 1); });
+$("nextBtn").addEventListener("click", () => {
+  if (current < questions.length - 1) goTo(current + 1);
+  else if (MODE === "exam") openReview();   // last question: go to the review screen, finish from there
+});
+function openReview() {
+  const body = $("reviewBody"); body.innerHTML = "";
+  let answered = 0, flaggedN = 0;
+  [["Performance-based questions", q => q.type !== "mcq"], ["Multiple choice", q => q.type === "mcq"]].forEach(([label, match]) => {
+    const list = questions.map((q, i) => i).filter(i => match(questions[i]));
+    if (!list.length) return;
+    body.appendChild(el("h4", null, label));
+    const grid = el("div", "jump-grid");
+    list.forEach(i => {
+      const a = gradeQuestion(questions[i], states[i]).answered, fl = flagged.has(i);
+      if (a) answered++; if (fl) flaggedN++;
+      const b = el("button", "jump-num", String(i + 1)); b.type = "button";
+      if (a) b.classList.add("answered");
+      if (fl) b.classList.add("flagged");
+      b.setAttribute("aria-label", "Question " + (i + 1) + (a ? ", answered" : ", skipped") + (fl ? ", flagged" : ""));
+      b.addEventListener("click", () => { closeReview(); goTo(i); });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  });
+  const un = questions.length - answered;
+  $("reviewSum").innerHTML = "<b>" + answered + "</b> of " + questions.length + " answered \u00b7 <b>" + un + "</b> skipped \u00b7 <b>" + flaggedN + "</b> flagged";
+  $("reviewOverlay").classList.add("show");
+  $("reviewFinish").focus({ preventScroll: true });
+}
+function closeReview() { $("reviewOverlay").classList.remove("show"); }
+$("reviewClose").addEventListener("click", closeReview);
+$("reviewBack").addEventListener("click", closeReview);
+$("reviewOverlay").addEventListener("click", e => { if (e.target === $("reviewOverlay")) closeReview(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("reviewOverlay").classList.contains("show")) closeReview(); });
+$("reviewFinish").addEventListener("click", () => {
+  const un = questions.filter((q, i) => !gradeQuestion(q, states[i]).answered).length;
+  if (!un) { closeReview(); finishExam(false); return; }
+  askConfirm("Finish exam?", `You have ${un} unanswered question${un === 1 ? "" : "s"}. Once you finish, you can't change your answers.`, "Finish exam", () => { closeReview(); finishExam(false); });
+});
 $("qreadBtn").addEventListener("click", openQRead);
 $("qreadClose").addEventListener("click", closeQRead);
 $("qreadOverlay").addEventListener("click", (e) => { if (e.target === $("qreadOverlay")) closeQRead(); });
@@ -2760,4 +2952,4 @@ $("coffeeBtn").addEventListener("click", () => { if (window.gtag) gtag("event", 
 
 
 
-<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads(2).html" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe src="./WGUEXAMS — PenTest+ Practice Exam_files/aframe.html" width="0" height="0" style="display: none;"></iframe></body><iframe id="google_esf" name="google_esf" src="./WGUEXAMS — PenTest+ Practice Exam_files/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>
+<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads(2).html" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe src="./WGUEXAMS — PenTest+ Practice Exam_files/aframe.html" width="0" height="0" style="display: none;"></iframe><iframe id="google_esf" name="google_esf" src="./WGUEXAMS — PenTest+ Practice Exam_files/zrt_lookup_fy2021.html" style="display: none;"></iframe><ikl-xrdifmvlsyrr><template shadowrootmode="closed"><link rel="stylesheet" href="https://wguexams.github.io/JOzxENiOJV_XqGlWe4KOmZCP-BmdUojAcPJQAOwhsBeXGd5leYzQMmuySx3W4qQ1NBA76ilGGVRZNlVlCV69RzzE-3r2HLOfTEGkxZUEHw0Vwk8FJuYgfHoDxqsMf9FmHHHQBbaxwyB-wGQqKml2BSIKE2WfN4weSAS1nKAFsS5GAjuuP1__9_oOJ6hdGQq0NPMFJ3JVJ2I-xdENhHJVEz-rUKeCjBYWH4fNdSstPhZdFefPzbeT_us2apV3S7alj9nDcXJFkb8cA6P4TLK35QmeK0KTgfFEvnrpUvSP6yEEocJZHZrxSCtnJVH9Vr8JzcmBXGhBvXuHocbooGbb3z5mOsKUfJVbSZcyYA7ncULbytyTPYp7kZtvWmh8nouAB5ifBnmWxYrz2zTnHQ"></template></ikl-xrdifmvlsyrr></body></html>
