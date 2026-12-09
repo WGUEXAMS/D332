@@ -670,6 +670,38 @@ body.practice-mode #examTimerText{font-weight:600;}
 .review-foot .rv-back:hover{background:#eef4fb;}
 .review-foot .rv-finish{background:#97E152;border:1px solid #97E152;color:#001731;}
 .review-foot .rv-finish:hover{filter:brightness(.95);}
+
+/* ---- PBQ: test-question side panel + toolbar ---- */
+#examScroll.pbq-mode .wrap{max-width:1400px;}
+.pbq-toolbar{display:flex;justify-content:flex-end;gap:10px;margin:0 0 14px;flex-wrap:wrap;}
+.pbq-pill{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;background:#5a6068;color:#eef1f4;font:600 15px 'Inter',sans-serif;padding:9px 18px;cursor:pointer;transition:background .15s ease;}
+.pbq-pill:hover{background:#3f454c;}
+.pbq-pill[aria-pressed="true"]{background:#2f343a;}
+.pbq-pill svg{flex:none;}
+.pbq-split{display:flex;gap:18px;align-items:flex-start;}
+.pbq-main{flex:1;min-width:0;}
+.pbq-main>.section:last-child{margin-bottom:0;}
+.qpanel{flex:0 0 380px;width:380px;position:sticky;top:0;max-height:calc(100vh - 250px);overflow:auto;background:#fff;border:1px solid #d3dbe6;border-radius:10px;box-shadow:0 6px 20px rgba(0,30,70,.08);}
+.pbq-split.nopanel .qpanel{visibility:hidden;}   /* keep the column so the simulation does not move */
+.pbq-main .actions button.act-reset{display:none;}
+.qp-head{display:flex;align-items:center;gap:12px;padding:14px 16px;position:sticky;top:0;background:#fff;z-index:1;}
+.qp-head .qp-ic{flex:none;color:#1b2330;}
+.qp-head h2{flex:1;margin:0;font:700 19px 'Inter',sans-serif;letter-spacing:.2px;color:#1b2330;text-transform:uppercase;}
+.qp-close{width:40px;height:34px;border:2px solid #1b2330;border-radius:6px;background:#fff;color:#1b2330;font:700 18px/1 'Inter',sans-serif;cursor:pointer;padding:0;}
+.qp-close:hover{background:#eef1f5;}
+.qp-body{padding:4px 18px 18px;font-size:15px;line-height:1.55;color:#1b2330;}
+.qp-body p{margin:0 0 14px;}
+.qp-body p:last-child{margin-bottom:0;}
+.qp-instr{background:#eaf2fd;padding:16px 18px 18px;border-top:1px solid #d7e4f6;}
+.qp-instr h3{margin:0 0 12px;font:700 19px 'Inter',sans-serif;letter-spacing:.2px;color:#1b2330;text-transform:uppercase;}
+.qp-instr p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#1b2330;}
+.qp-instr p:last-child{margin-bottom:0;}
+.qp-instr p.qp-reset{font-style:italic;}
+@media(max-width:980px){
+  .pbq-split{flex-direction:column;}
+  .qpanel{flex:none;width:100%;position:static;max-height:none;}
+  .pbq-split.nopanel .qpanel{display:none;}
+}
 .cm-overlay{position:fixed;inset:0;background:rgba(0,10,30,.6);display:none;align-items:center;justify-content:center;z-index:500;padding:20px;}
 .cm-overlay.show{display:flex;}
 .cm-box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.35);}
@@ -2435,11 +2467,12 @@ function buildActions(onSubmit, onShow, onReset, selfToggle) {
   resetBtn.addEventListener("click", onReset);
   if (practice) {
     if (selfToggle) row.append(submitBtn, showBtn, pill);
-    else { resetBtn.textContent = "Reset All"; row.append(submitBtn, showBtn, resetBtn, pill); }
+    else { resetBtn.textContent = "Reset All"; resetBtn.classList.add("act-reset"); row.append(submitBtn, showBtn, resetBtn, pill); }
   }
   else {
     // exam mode: no Submit / Show Answer (nothing is ever revealed); just a button that fully clears this question
     resetBtn.textContent = selfToggle ? "Reset Answer" : "Reset All";
+    if (!selfToggle) resetBtn.classList.add("act-reset");
     row.append(resetBtn, pill);
   }
   return { row, pill };
@@ -2627,6 +2660,53 @@ function stopTimer() {
 function openQRead() { $("qreadOverlay").classList.add("show"); }
 function closeQRead() { $("qreadOverlay").classList.remove("show"); }
 
+let qPanelOpen = true;   // the test-question panel stays open/closed as you move between simulations
+function pbqPanelHtml(q) {
+  const lines = q.scenario.map(t => (MODE === "practice" && /Reset All/.test(t))
+    ? "To see the solution, click <strong>Show Answer</strong>. To bring back the initial state of the simulation, click <strong>Reset All Answers</strong>."
+    : t.replace(/<strong>Reset All<\/strong>/g, "<strong>Reset All Answers</strong>"));
+  let k = lines.findIndex(t => /^\s*<strong>\s*instructions/i.test(t));
+  if (k < 0) k = lines.length;
+  const intro = lines.slice(0, k), instr = lines.slice(k).filter(t => !/^\s*<strong>\s*instructions\s*:?\s*<\/strong>\s*$/i.test(t))
+    .map(t => t.replace(/^\s*<strong>\s*instructions\s*(?:\u2014|-)?\s*(part\s*\d+)?\s*:?\s*<\/strong>\s*/i, (m, part) => part ? "<strong>" + part.replace(/^p/, "P") + ":</strong> " : ""));
+  return { intro, instr };
+}
+function buildPbqLayout(q, stage) {
+  const nodes = Array.from(stage.childNodes);
+  const { intro, instr } = pbqPanelHtml(q);
+  const toolbar = el("div", "pbq-toolbar");
+  const showBtn = el("button", "pbq-pill"); showBtn.type = "button"; showBtn.setAttribute("aria-pressed", String(qPanelOpen));
+  showBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>Show Question</span>';
+  const resetBtn = el("button", "pbq-pill"); resetBtn.type = "button";
+  resetBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Reset All Answers</span>';
+  toolbar.append(showBtn, resetBtn);
+
+  const split = el("div", "pbq-split" + (qPanelOpen ? "" : " nopanel"));
+  const panel = el("aside", "qpanel"); panel.setAttribute("aria-label", "Test question");
+  const head = el("div", "qp-head");
+  head.innerHTML = '<svg class="qp-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><h2>Test question</h2>';
+  const close = el("button", "qp-close", "\u2715"); close.type = "button"; close.setAttribute("aria-label", "Close question");
+  head.appendChild(close);
+  const body = el("div", "qp-body"); intro.forEach(t => { const p = el("p"); p.innerHTML = t; body.appendChild(p); });
+  panel.append(head, body);
+  if (instr.length) {
+    const box = el("div", "qp-instr"); box.appendChild(el("h3", null, "Instructions"));
+    instr.forEach(t => { const p = el("p", /Reset All/.test(t) ? "qp-reset" : ""); p.innerHTML = t; box.appendChild(p); });
+    panel.appendChild(box);
+  }
+  const main = el("div", "pbq-main"); nodes.forEach(n => main.appendChild(n));
+  split.append(panel, main);
+  stage.innerHTML = ""; stage.append(toolbar, split);
+
+  const setOpen = on => { qPanelOpen = on; split.classList.toggle("nopanel", !on); showBtn.setAttribute("aria-pressed", String(on)); };
+  showBtn.addEventListener("click", () => { setOpen(!qPanelOpen); });
+  close.addEventListener("click", () => setOpen(false));
+  resetBtn.addEventListener("click", () => {
+    const b = main.querySelector(".actions .act-reset");
+    if (b) b.click();
+  });
+}
+
 function renderQuestion() {
   const q = questions[current], st = states[current];
 
@@ -2653,7 +2733,8 @@ function renderQuestion() {
   });
   closeQRead();
 
-  document.querySelector(".brief").style.display = (q.type === "mcq") ? "none" : "";
+  document.querySelector(".brief").style.display = "none";
+  $("examScroll").classList.toggle("pbq-mode", q.type !== "mcq");
   const stage = $("stage"); stage.innerHTML = "";
   if (q.type === "table") bodyTable(q, st, stage);
   else if (q.type === "match") bodyMatch(q, st, stage);
@@ -2664,6 +2745,7 @@ function renderQuestion() {
   else if (q.type === "recon2") bodyRecon(q, st, stage);
   else if (q.type === "script") bodyScript(q, st, stage);
   else if (q.type === "websim") bodyWebsim(q, st, stage);
+  if (q.type !== "mcq") buildPbqLayout(q, stage);
 
   $("examScroll").scrollTop = 0;
 }
