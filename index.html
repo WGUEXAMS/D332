@@ -816,7 +816,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
       <div class="pm-tools"><button class="pm-link" id="pmAll" type="button">Select all</button><button class="pm-link" id="pmNone" type="button">Clear</button></div>
       <div class="chk-list pm-list" id="pmList"><label class="chk"><input type="checkbox"><span class="pm-name">1.0 Engagement Management</span><span class="pm-meta">44 questions · 13% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">2.0 Reconnaissance and Enumeration</span><span class="pm-meta">79 questions · 21% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">3.0 Vulnerability Discovery and Analysis</span><span class="pm-meta">59 questions · 17% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">4.0 Attacks and Exploits</span><span class="pm-meta">99 questions · 35% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">5.0 Post-exploitation and Lateral Movement</span><span class="pm-meta">57 questions · 14% of exam</span></label></div>
       <h2 class="su-h2">2. Simulations</h2>
-      <label class="chk pm-sims"><input type="checkbox" id="pmSims"><span class="pm-simtxt"><b id="pmSimsLabel">Include the 8 simulations</b><small>Performance-based questions: tables, tool matching, scripts and hands-on tasks.</small></span></label>
+      <label class="chk pm-sims"><input type="checkbox" id="pmSims"><span class="pm-simtxt"><b id="pmSimsLabel">Include the 9 simulations</b><small>Performance-based questions: tables, tool matching, scripts and hands-on tasks.</small></span></label>
       <h2 class="su-h2">3. Number of questions</h2>
       <div class="pm-qty">
         <div class="pm-qty-head"><label for="pmQty">Questions</label><b id="pmQtyVal">8</b></div>
@@ -852,7 +852,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     <div class="ls-modes">
       <button class="ls-mode" id="practiceBtn" type="button">
         <span class="ls-mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg></span>
-        <span class="ls-mode-txt"><b>Practice mode</b><span>Choose your objectives and whether to include the 8 simulations, then check each answer as you go. No timer.</span></span>
+        <span class="ls-mode-txt"><b>Practice mode</b><span>Choose your objectives and whether to include the 9 simulations, then check each answer as you go. No timer.</span></span>
       </button>
       <button class="ls-mode ls-mode-exam" id="beginBtn" type="button">
         <span class="ls-mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9 2h6"></path></svg></span>
@@ -1626,6 +1626,40 @@ let questions = [
       <ul>
         <li>The socket is created once, before the loop, and closed inside it, so after the first port every later <code>connect</code> fails and is reported as CLOSED. In a real script, create the socket and set its timeout <em>inside</em> the loop.</li>
       </ul>`
+  }  ,
+  {
+    type: "csrf",
+    kind: "Performance-based question",
+    title: "Change email function",
+    scenario: [
+      "A penetration tester is using a test account within an application to discover any vulnerabilities within the change email function.",
+      "During testing, the penetration tester discovers the application is vulnerable to an attack that would allow for the tester to change a user's email address while logged in. The user's account would be disabled after three unsuccessful login attempts.",
+      "<strong>INSTRUCTIONS</strong>",
+      "<strong>Part 1:</strong> Examine the HTTP request that successfully changed the test email address and identify the type of attack that has most likely exploited the vulnerability.",
+      "<strong>Part 2:</strong> Use the drop-down menus to select elements to represent the malicious HTTP request that will accomplish the desired exploit.",
+      "If at any time you would like to bring back the initial state of the simulation, please click the <strong>Reset All</strong> button."
+    ],
+    request: "POST /email/change HTTP/1.1\nHost: somedomain.com\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 25\nCookie: session=yxSasdas3892NJoalsdjUY321\n\nemail=user@somedomain.com",
+    email: "From:     IT Operations <itops@somedomain.com>\nDate:     Thursday, April 1, 2021 2:30 PM\nTo:       user@somedomain.com\nSubject:  Email Address Confirmation Required!\n\nDear User,\n\nFor continued use of the company portal, it is important that we confirm your email address immediately.\n\nPlease click the following link: Confirm Email\n\nIT Operations",
+    attacks: ["Client-side XSS", "Cookie poisoning", "Cross-site request forgery", "Injection attack", "HTTP request smuggling"],
+    attack: "Cross-site request forgery",
+    elements: ["GET", "POST", "PUT", "/email/change", "/change/email", "somedomain.com", "evildomain.com", "email=user@somedomain.com", "email=newuser@evildomain.com", "yxSasdas3892NJoalsdjUY321", "rfYlksjdglk3218KDklsdjgQP84", "<script>alert(1)<\/script>", "' OR 1=1 --"],
+    answer: ["POST", "/email/change", "somedomain.com", "yxSasdas3892NJoalsdjUY321", "email=newuser@evildomain.com"],
+    explain: `
+      <h3>Part 1: cross-site request forgery</h3>
+      <ul>
+        <li>The request changes account data and relies only on the session cookie. There is no anti-CSRF token or password prompt.</li>
+        <li>The user clicks a link, lands on the attacker's page and submits a form. The browser sends that form to somedomain.com with the user's own cookie attached.</li>
+        <li><strong>XSS</strong> needs script injected into the trusted site. <strong>Cookie poisoning</strong> alters cookie values. <strong>Injection</strong> targets an interpreter. <strong>Request smuggling</strong> abuses disagreement between front-end and back-end servers.</li>
+      </ul>
+      <h3>Part 2: the forged request</h3>
+      <ul>
+        <li><strong>POST /email/change</strong> matches the real function.</li>
+        <li><strong>Host: somedomain.com</strong>, because the vulnerable application receives the request, not evildomain.com.</li>
+        <li><strong>The session cookie</strong> stands for the logged-in user's session. In a real attack the browser adds it; the attacker never needs to know it.</li>
+        <li><strong>email=newuser@evildomain.com</strong> sets the address to one the attacker controls.</li>
+        <li>The three-attempt lockout makes password guessing a poor choice, and CSRF needs no password.</li>
+      </ul>`
   }
 ];
 
@@ -2100,6 +2134,78 @@ function bodyHotspot(q, st, stage) {
 }
 
 /* ============================================================
+   TYPE: csrf (Q9) — attack choice + build the forged request
+============================================================ */
+function bodyCsrf(q, st, stage) {
+  const sec = el("div", "section recon-q");
+  sectionHead(sec, q.title, "Work through Part 1, then Part 2.");
+  const tabs = el("div", "rtabs"), wrap = el("div");
+  ["Part 1", "Part 2"].forEach((label, i) => {
+    const b = el("button", "rtab", label); b.type = "button";
+    b.addEventListener("click", () => { st.tab = i; render(); });
+    tabs.appendChild(b);
+  });
+  sec.append(tabs, wrap);
+  const { row, pill } = buildActions(doSubmit, doShow, doReset);
+  const box = buildAnalysis(q.explain);
+  sec.append(row, box);
+  stage.appendChild(sec);
+  render();
+
+  function keepScroll(fn) { const sc = $("examScroll"), y = sc.scrollTop; fn(); sc.scrollTop = y; }
+  function panel(title, text) {
+    const p = el("div", "rpanel"); p.appendChild(el("div", "rhead", title));
+    if (text) { const pre = el("pre", "rterm", text); pre.style.whiteSpace = "pre-wrap"; p.appendChild(pre); }
+    return p;
+  }
+  function render() {
+    [...tabs.children].forEach((b, i) => b.classList.toggle("active", i === st.tab));
+    wrap.innerHTML = "";
+    if (st.tab === 0) {
+      wrap.append(panel("HTTP POST request", q.request), panel("Phishing email", q.email),
+        panel("Phishing email interaction", "After the user clicks the email link, they are redirected to a landing page where they submit a form."));
+      const c = el("div", "rbox");
+      c.appendChild(el("div", "rprompt", "Which of the following attacks would be BEST suited to change the user's email address?"));
+      const list = el("div", "chk-list");
+      q.attacks.forEach(o => {
+        const l = el("label", "chk"), r = document.createElement("input"), badge = el("span", "badge");
+        r.type = "radio"; r.name = "csrf-attack"; r.checked = st.attack === o;
+        r.addEventListener("change", () => { st.attack = o; clear(); });
+        if (st.checked && r.checked) { const ok = o === q.attack; badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+        l.append(r, el("span", "otext", o), badge); list.appendChild(l);
+      });
+      c.appendChild(list); wrap.appendChild(c);
+      return;
+    }
+    const p = panel("Malicious HTTP request");
+    const body = el("div"); body.style.cssText = "padding:14px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;";
+    const line = () => { const d = el("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;"; body.appendChild(d); return d; };
+    const pick = (i, label) => {
+      const s = makeSelect(q.elements, st.slots[i], v => { st.slots[i] = v; clear(); }, label);
+      s.style.cssText = "width:auto;max-width:100%;";
+      if (st.checked) s.classList.add(st.slots[i] === q.answer[i] ? "correct" : "wrong");
+      return s;
+    };
+    line().append(pick(0, "Method"), pick(1, "Path"), "HTTP/1.1");
+    line().append("Host:", pick(2, "Host"));
+    line().append("Content-Type: application/x-www-form-urlencoded");
+    line().append("Cookie: session=", pick(3, "Session cookie"));
+    line().append(pick(4, "Request body"));
+    p.appendChild(body); wrap.appendChild(p);
+  }
+  function clear() {
+    st.checked = false; pill.className = "score-pill"; box.classList.remove("show");
+    keepScroll(render);
+  }
+  function doSubmit() {
+    st.checked = true; keepScroll(render);
+    const g = gradeQuestion(q, st); setPill(pill, g.pts, g.max); box.classList.add("show");
+  }
+  function doShow() { st.attack = q.attack; st.slots = q.answer.slice(); doSubmit(); }
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+/* ============================================================
    TYPE: recon2 (Q6) — Part 1 / Part 2 tabs
 ============================================================ */
 function bodyRecon(q, st, stage) {
@@ -2566,6 +2672,7 @@ function freshState(q) {
   if (q.type === "hotspot") return { sel: [], tool: "", checked: false };
   if (q.type === "recon2") return { tab: 0, open: null, p1: "", esc: "", rem: [], checked: false };
   if (q.type === "websim") return { view: "home", steps: ["", "", "", ""], src: [], ck: [], checked: false };
+  if (q.type === "csrf") return { tab: 0, attack: "", slots: ["", "", "", "", ""], checked: false };
   if (q.type === "script") return { slots: ["", "", "", ""], sel: null, target: null, checked: false };
   return { checked: false };
 }
@@ -2691,7 +2798,8 @@ let MODE = "practice";
 const EXAM_PASS = 750;       // passing scaled score (scale 100-900)
 const SCORE_MIN = 100, SCORE_MAX = 900;
 const EXAM_MINUTES = 165;   // exam mode time limit
-const EXAM_PBQS = 5;        // random PBQs per exam, always shown first
+const EXAM_PBQS = 5;        // PBQs per exam, always shown first
+const EXAM_ALWAYS = [3, 4, 9];   // simulation numbers in every exam; the rest are random
 const EXAM_MCQS = 75;       // random multiple-choice questions per exam
 
 /* ============================================================
@@ -2823,6 +2931,7 @@ function renderQuestion() {
   else if (q.type === "recon2") bodyRecon(q, st, stage);
   else if (q.type === "script") bodyScript(q, st, stage);
   else if (q.type === "websim") bodyWebsim(q, st, stage);
+  else if (q.type === "csrf") bodyCsrf(q, st, stage);
   if (q.type !== "mcq") buildPbqLayout(q, stage);
 
   $("examScroll").scrollTop = 0;
@@ -2891,7 +3000,11 @@ function startMode(mode, opts) {
   MODE = mode;
   const pbqs = BASE_QUESTIONS.filter(q => q.type !== "mcq");
   const mcqs = BASE_QUESTIONS.filter(q => q.type === "mcq");
-  if (mode === "exam") questions = shuffled(pbqs).slice(0, EXAM_PBQS).concat(shuffled(mcqs).slice(0, EXAM_MCQS));
+  if (mode === "exam") {
+    const must = EXAM_ALWAYS.map(n => pbqs[n - 1]);
+    const others = shuffled(pbqs.filter(q => !must.includes(q))).slice(0, EXAM_PBQS - must.length);
+    questions = shuffled(must.concat(others)).concat(shuffled(mcqs).slice(0, EXAM_MCQS));
+  }
   else {
     const o = opts || { domains: mcqs.map(q => q.domain), sims: true };
     questions = BASE_QUESTIONS.filter(q => q.type === "mcq" ? o.domains.includes(q.domain) : !!o.sims);
@@ -2944,6 +3057,7 @@ function gradeQuestion(q, st) {
     const bad = st.src.filter(x => !q.srcAnswer.includes(x) && !q.srcNeutral.includes(x)).length;
     return { pts: Math.max(0, good - bad - (changedOther(st) ? 1 : 0)), max: q.srcAnswer.length, answered: st.src.length > 0 || changedOther(st) };
   }
+  if (q.type === "csrf") return { pts: (st.attack === q.attack ? 1 : 0) + q.answer.filter((a, i) => st.slots[i] === a).length, max: 6, answered: !!st.attack || st.slots.some(Boolean) };
   if (q.type === "script") return { pts: q.answer.filter((a, i) => st.slots[i] === a).length, max: q.answer.length, answered: st.slots.some(Boolean) };
   return { pts: 0, max: 0, answered: false };
 }
@@ -3112,4 +3226,4 @@ $("coffeeBtn").addEventListener("click", () => { if (window.gtag) gtag("event", 
 
 
 
-<ikl-xrdifmvlsyrr><template shadowrootmode="closed"><link rel="stylesheet" href="https://wguexams.github.io/JOzxENiOJV_XqGlWe4KOmZCP-BmdUojAcPJQAOwhsBeXGd5leYzQMmuySx3W4qQ1NBA76ilGGVRZNlVlCV69RzzE-3r2HLOfTEGkxZUEHw0Vwk8FJuYgfHoDxqsMf9FmHHHQBbaxwyB-wGQqKml2BSIKE2WfN4weSAS1nKAFsS5GAjuuP1__9_oOJ6hdGQq0NPMFJ3JVJ2I-xdENhHJVEz-rUKeCjBYWH4fNdSstPhZdFefPzbeT_us2apV3S7alj9nDcXJFkb8cA6P4TLK35QmeK0KTgfFEvnrpUvSP6yEEocJZHZrxSCtnJVH9Vr8JzcmBXGhBvXuHocbooGbb3z5mOsKUfJVbSZcyYA7ncULbytyTPYp7kZtvWmh8nouAB5ifBnmWxYrz2zTnHQ"></template></ikl-xrdifmvlsyrr><ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads(2).html" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe src="./WGUEXAMS — PenTest+ Practice Exam_files/aframe.html" width="0" height="0" style="display: none;"></iframe></body><iframe id="google_esf" name="google_esf" src="./WGUEXAMS — PenTest+ Practice Exam_files/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>
+<ikl-xrdifmvlsyrr><template shadowrootmode="closed"><link rel="stylesheet" href="https://wguexams.github.io/JOzxENiOJV_XqGlWe4KOmZCP-BmdUojAcPJQAOwhsBeXGd5leYzQMmuySx3W4qQ1NBA76ilGGVRZNlVlCV69RzzE-3r2HLOfTEGkxZUEHw0Vwk8FJuYgfHoDxqsMf9FmHHHQBbaxwyB-wGQqKml2BSIKE2WfN4weSAS1nKAFsS5GAjuuP1__9_oOJ6hdGQq0NPMFJ3JVJ2I-xdENhHJVEz-rUKeCjBYWH4fNdSstPhZdFefPzbeT_us2apV3S7alj9nDcXJFkb8cA6P4TLK35QmeK0KTgfFEvnrpUvSP6yEEocJZHZrxSCtnJVH9Vr8JzcmBXGhBvXuHocbooGbb3z5mOsKUfJVbSZcyYA7ncULbytyTPYp7kZtvWmh8nouAB5ifBnmWxYrz2zTnHQ"></template></ikl-xrdifmvlsyrr><ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads(2).html" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe src="./WGUEXAMS — PenTest+ Practice Exam_files/aframe.html" width="0" height="0" style="display: none;"></iframe><iframe id="google_esf" name="google_esf" src="./WGUEXAMS — PenTest+ Practice Exam_files/zrt_lookup_fy2021.html" style="display: none;"></iframe></body></html>
