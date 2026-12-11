@@ -169,6 +169,12 @@ table.pbq td{padding:10px 14px;border-bottom:1px solid var(--border-soft);vertic
 table.pbq tr:last-child td{border-bottom:0;}
 td.payload code{display:block;font:13px/1.45 'IBM Plex Mono',monospace;background:var(--panel-3);padding:7px 9px;border-radius:4px;word-break:break-all;color:var(--text);}
 .cell-select{width:100%;font:inherit;font-size:.85rem;padding:7px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:'IBM Plex Mono',monospace;cursor:pointer;}
+/* bigger answer dropdowns on matching questions */
+.match-q table.pbq th:nth-child(2),.match-q table.pbq td:nth-child(2){width:440px;}
+.match-q table.pbq{min-width:760px;}
+.match-q .cell-select{font-family:'Inter',system-ui,sans-serif;font-size:14px;padding:10px 8px;min-height:42px;border-width:1.5px;text-overflow:clip;}
+.match-q .cell-select option{font-family:'Inter',system-ui,sans-serif;font-size:14px;white-space:normal;}
+@media(max-width:720px){.match-q table.pbq{min-width:0;}.match-q table.pbq th:nth-child(2),.match-q table.pbq td:nth-child(2){width:auto;}}
 .cell-select.correct{border-color:var(--green);background:var(--badge-good-bg);}
 .cell-select.wrong{border-color:var(--red);background:var(--badge-bad-bg);}
 .row-fb{font-size:.78rem;margin-top:4px;}
@@ -2883,7 +2889,7 @@ function bodyMcq(q, st, stage) {
 }
 
 /* Simulation order: old 4 first, old 9 second, then old 1 and 2, the new command-matching question 5th, the rest keep their sequence */
-questions = [3, 8, 0, 1, 9, 2, 4, 5, 6, 7, 10].map(i => questions[i]).concat(questions.slice(11));
+questions = [3, 8, 10, 2, 9, 1, 4, 5, 6, 7, 0].map(i => questions[i]).concat(questions.slice(11));
 const BASE_QUESTIONS = questions.slice();
 let states = questions.map(q => freshState(q));
 let MODE = "practice";
@@ -2891,7 +2897,7 @@ const EXAM_PASS = 750;       // passing scaled score (scale 100-900)
 const SCORE_MIN = 100, SCORE_MAX = 900;
 const EXAM_MINUTES = 165;   // exam mode time limit
 const EXAM_PBQS = 5;        // PBQs per exam, always shown first
-const EXAM_ALWAYS = [1, 2, 6];   // simulation numbers in every exam; the rest are random
+const EXAM_ALWAYS = [1, 2, 4];   // simulation numbers in every exam; the rest are random
 const EXAM_MCQS = 75;       // random multiple-choice questions per exam
 
 /* ============================================================
