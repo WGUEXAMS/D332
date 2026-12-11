@@ -1696,6 +1696,38 @@ let questions = [
         why: "netstat -an lists all connections and listening ports in numeric form." }
     ]
   }
+  ,
+  /* ---------------- PBQ 11: discovered files (action per file) ---------------- */
+  {
+    type: "match",
+    kind: "Performance-based question",
+    title: "Discovered files: choose the action for each file",
+    colLabel: "Action", taskLabel: "File name (accessible to)",
+    subText: "Select the most appropriate action for each file. The same action may be selected multiple times.",
+    noDetail: true,
+    scenario: [
+      "A penetration tester has identified a series of files throughout an assessment.",
+      "<strong>Instructions:</strong> Select the most appropriate action the penetration tester should take for each file. The same action may be selected multiple times.",
+      "If at any time you would like to bring back the initial state of the simulation, please click the <strong>Reset All</strong> button."
+    ],
+    options: [
+      "Notate in report",
+      "Recommend to change file permissions",
+      "Recommend to delete file",
+      "Recommend to contact media",
+      "Recommend to report to regulatory authorities"
+    ],
+    rows: [
+      { task: "<strong>Benefits</strong><br><small>Accessible to: All Internet Users</small>", answer: "Recommend to change file permissions",
+        why: "Employee benefits data is sensitive and should never be open to the whole internet. The tester should recommend restricting access." },
+      { task: "<strong>Employee Performance</strong><br><small>Accessible to: All Corporate Employees</small>", answer: "Recommend to change file permissions",
+        why: "Performance records should be limited to HR and management, so the tester should recommend tighter permissions." },
+      { task: "<strong>Prospective Acquisitions</strong><br><small>Accessible to: All Corporate Employees</small>", answer: "Recommend to change file permissions",
+        why: "Acquisition plans are confidential and need-to-know. Open access to every employee is the problem, so the fix is to restrict permissions." },
+      { task: "<strong>Draft- Press Release - Final</strong><br><small>Accessible to: All Internet Users</small>", answer: "Notate in report",
+        why: "A press release is intended to become public, so exposure carries little risk. The tester just notes it in the report." }
+    ]
+  }
 ];
 
 /* ============================================================
@@ -1828,7 +1860,7 @@ function bodyMatch(q, st, stage) {
   sectionHead(sec, q.title, q.subText || "Select the single most appropriate tool for each task.");
   const wrap = el("div", "table-wrap");
   const table = el("table", "pbq");
-  const thead = el("thead"); thead.innerHTML = "<tr><th>" + (q.unique ? "Objective" : "Task") + "</th><th>" + (q.colLabel || "Tool") + "</th></tr>"; table.appendChild(thead);
+  const thead = el("thead"); thead.innerHTML = "<tr><th>" + (q.taskLabel || (q.unique ? "Objective" : "Task")) + "</th><th>" + (q.colLabel || "Tool") + "</th></tr>"; table.appendChild(thead);
   const tbody = el("tbody");
   q.rows.forEach((row, i) => {
     const tr = el("tr");
@@ -2851,7 +2883,7 @@ function bodyMcq(q, st, stage) {
 }
 
 /* Simulation order: old 4 first, old 9 second, then old 1 and 2, the new command-matching question 5th, the rest keep their sequence */
-questions = [3, 8, 0, 1, 9, 2, 4, 5, 6, 7].map(i => questions[i]).concat(questions.slice(10));
+questions = [3, 8, 0, 1, 9, 2, 4, 5, 6, 7, 10].map(i => questions[i]).concat(questions.slice(11));
 const BASE_QUESTIONS = questions.slice();
 let states = questions.map(q => freshState(q));
 let MODE = "practice";
