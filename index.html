@@ -839,7 +839,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
         <input type="range" id="pmQty" min="1" max="9" value="1">
         <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">9</span></div>
       </div>
-      <label class="pm-shuffle" for="pmShuffle"><span class="pm-simtxt"><b>Shuffle questions &amp; answer choices</b></span><span class="pm-switch"><input type="checkbox" id="pmShuffle" checked=""><i></i></span></label>
+      <label class="pm-shuffle" for="pmShuffle"><span class="pm-simtxt"><b>Shuffle questions &amp; answer choices</b></span><span class="pm-switch"><input type="checkbox" id="pmShuffle"><i></i></span></label>
       <div class="pm-count" id="pmCount">9 of 9 selected questions</div>
       <div class="su-actions">
         <button class="btn btn-ghost su-backbtn" id="pmCancel" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg><span>Back</span></button>
@@ -1659,6 +1659,43 @@ let questions = [
         <li>The three-attempt lockout makes password guessing a poor choice, and CSRF needs no password.</li>
       </ul>`
   }
+  ,
+  /* ---------------- PBQ 10: command matching (shown as simulation 5) ---------------- */
+  {
+    type: "match",
+    kind: "Performance-based question",
+    title: "Security assessment: match the command to the objective",
+    colLabel: "Command", subText: "Select the command that will successfully accomplish each objective. Commands may only be used once.",
+    noDetail: true, unique: true,
+    scenario: [
+      "A security analyst is asked to perform various techniques to assess organizational security.",
+      "<strong>Instructions:</strong> Select the command that will successfully accomplish each objective. Commands may only be used once.",
+      "If at any time you would like to bring back the initial state of the simulation, please click the <strong>Reset All</strong> button."
+    ],
+    options: [
+      "netstat -an",
+      "chown administrator file.txt",
+      "icacls \"..\\files\"",
+      "dd if = /dev/sda of = /dev/sdb conv-noerror, sync",
+      "chmod u=rw, go-r file.txt",
+      "tcpdump -I eth1 -l -n | tee ping-scan.txt",
+      "nmap -A 192.168.50.0/32",
+      "find / -name \".htaccess\"",
+      "ping 203.11.14.32 -t"
+    ],
+    rows: [
+      { task: "<strong>Network reconnaissance</strong>", answer: "nmap -A 192.168.50.0/32",
+        why: "Nmap with -A performs aggressive scanning (OS detection, version detection, scripts and traceroute) to map hosts and services on the network." },
+      { task: "<strong>Folder inheritance</strong>", answer: "icacls \"..\\files\"",
+        why: "icacls is the Windows tool that displays and modifies file and folder permissions, including inherited ACL entries." },
+      { task: "<strong>Searching file system</strong>", answer: "find / -name \".htaccess\"",
+        why: "find / -name searches the whole file system for files by name, here every .htaccess file." },
+      { task: "<strong>Confirm connectivity</strong>", answer: "ping 203.11.14.32 -t",
+        why: "ping sends ICMP echo requests, and -t keeps pinging until stopped, which confirms the host is reachable." },
+      { task: "<strong>Enumerate listeners</strong>", answer: "netstat -an",
+        why: "netstat -an lists all connections and listening ports in numeric form." }
+    ]
+  }
 ];
 
 /* ============================================================
@@ -1788,25 +1825,31 @@ const MATCH_DETAIL = [
 ];
 function bodyMatch(q, st, stage) {
   const sec = el("div", "section match-q");
-  sectionHead(sec, q.title, "Select the single most appropriate tool for each task.");
+  sectionHead(sec, q.title, q.subText || "Select the single most appropriate tool for each task.");
   const wrap = el("div", "table-wrap");
   const table = el("table", "pbq");
-  const thead = el("thead"); thead.innerHTML = "<tr><th>Task</th><th>Tool</th></tr>"; table.appendChild(thead);
+  const thead = el("thead"); thead.innerHTML = "<tr><th>" + (q.unique ? "Objective" : "Task") + "</th><th>" + (q.colLabel || "Tool") + "</th></tr>"; table.appendChild(thead);
   const tbody = el("tbody");
   q.rows.forEach((row, i) => {
     const tr = el("tr");
     const td0 = el("td"); td0.innerHTML = row.task;
     const td1 = el("td");
-    const s = makeSelect(q.options, st.ans[i] || "", v => { st.ans[i] = v; clearFeedback(); }, "Tool for task " + (i + 1));
+    const s = makeSelect(q.options, st.ans[i] || "", v => { st.ans[i] = v; clearFeedback(); lockUsed(); }, (q.colLabel || "Tool") + " for task " + (i + 1));
     td1.appendChild(s); const fb = el("div", "row-fb"); td1.appendChild(fb);
     tr.append(td0, td1); tbody.appendChild(tr);
   });
   table.appendChild(tbody); wrap.appendChild(table); sec.appendChild(wrap);
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
   sec.appendChild(actionsRow);
-  const analysisHtml = "<ul>" + q.rows.map((r, i) => { const d = MATCH_DETAIL[i] || {}; return `<li><strong>${r.answer}</strong> \u2014 ${r.why}${d.clue ? `<br><em>Clue in the task:</em> ${d.clue}` : ""}${d.vs ? `<br><em>Why not the other tools:</em> ${d.vs}` : ""}</li>`; }).join("") + "</ul>";
+  const analysisHtml = "<ul>" + q.rows.map((r, i) => { const d = q.noDetail ? {} : (MATCH_DETAIL[i] || {}); return `<li><strong>${r.answer}</strong> \u2014 ${r.why}${d.clue ? `<br><em>Clue in the task:</em> ${d.clue}` : ""}${d.vs ? `<br><em>Why not the other tools:</em> ${d.vs}` : ""}</li>`; }).join("") + "</ul>";
   const analysisBox = buildAnalysis(analysisHtml); sec.appendChild(analysisBox);
   stage.appendChild(sec);
+  function lockUsed() {   // each command may only be used once: disable it in the other dropdowns
+    if (!q.unique) return;
+    const sels = [...tbody.querySelectorAll("select")];
+    sels.forEach(a => [...a.options].forEach(o => { o.disabled = !!o.value && o.value !== a.value && sels.some(b => b !== a && b.value === o.value); }));
+  }
+  lockUsed();
   function clearFeedback() { sec.querySelectorAll(".cell-select").forEach(s => s.classList.remove("correct", "wrong")); sec.querySelectorAll(".row-fb").forEach(f => { f.textContent = ""; f.className = "row-fb"; }); pill.classList.remove("show", "full", "partial"); analysisBox.classList.remove("show"); }
   function doSubmit() {
     let pts = 0;
@@ -1818,7 +1861,7 @@ function bodyMatch(q, st, stage) {
     });
     setPill(pill, pts, q.rows.length); analysisBox.classList.add("show");
   }
-  function doShow() { q.rows.forEach((r, i) => { st.ans[i] = r.answer; tbody.children[i].children[1].querySelector("select").value = r.answer; }); doSubmit(); }
+  function doShow() { q.rows.forEach((r, i) => { st.ans[i] = r.answer; tbody.children[i].children[1].querySelector("select").value = r.answer; }); lockUsed(); doSubmit(); }
   function doReset() { states[current] = freshState(q); renderQuestion(); }
 }
 
@@ -2807,8 +2850,8 @@ function bodyMcq(q, st, stage) {
   function doReset() { states[current] = freshState(q); renderQuestion(); }
 }
 
-/* Simulation order: old 4 first, old 9 second, the rest keep their sequence */
-questions = [3, 8, 0, 1, 2, 4, 5, 6, 7].map(i => questions[i]).concat(questions.slice(9));
+/* Simulation order: old 4 first, old 9 second, then old 1 and 2, the new command-matching question 5th, the rest keep their sequence */
+questions = [3, 8, 0, 1, 9, 2, 4, 5, 6, 7].map(i => questions[i]).concat(questions.slice(10));
 const BASE_QUESTIONS = questions.slice();
 let states = questions.map(q => freshState(q));
 let MODE = "practice";
@@ -2816,7 +2859,7 @@ const EXAM_PASS = 750;       // passing scaled score (scale 100-900)
 const SCORE_MIN = 100, SCORE_MAX = 900;
 const EXAM_MINUTES = 165;   // exam mode time limit
 const EXAM_PBQS = 5;        // PBQs per exam, always shown first
-const EXAM_ALWAYS = [1, 2, 5];   // simulation numbers in every exam; the rest are random
+const EXAM_ALWAYS = [1, 2, 6];   // simulation numbers in every exam; the rest are random
 const EXAM_MCQS = 75;       // random multiple-choice questions per exam
 
 /* ============================================================
@@ -3138,7 +3181,7 @@ function pmUpdate() {
 function pmShuffleHint() {}
 function openPracticeSetup() {
   const c = pmCounts(), doms = Object.keys(c), simN = BASE_QUESTIONS.filter(q => q.type !== "mcq").length;
-  if (!practicePrefs) practicePrefs = { domains: new Set(doms), sims: true, count: null, shuffle: true };
+  if (!practicePrefs) practicePrefs = { domains: new Set(doms), sims: true, count: null, shuffle: false };
   const list = $("pmList"); list.innerHTML = "";
   doms.forEach(d => {
     const lbl = el("label", "chk");
