@@ -271,6 +271,22 @@ table.ck td.cb{text-align:center;white-space:nowrap;}
 @media(max-width:560px){.section.hot-q{padding:16px 12px;}.hot-q .hotprompt,.toolcard .toolprompt{font-size:15.5px;}.hot-q .urlbar{gap:4px;padding:12px 8px;}.hot-q .urlbar .nav-dots{letter-spacing:1px;font-size:16px;}.hot-q .urlbar .url{font-size:12.5px;white-space:normal;overflow-wrap:anywhere;}}
 
 .recon-q .rtabs{display:flex;gap:10px;margin-bottom:12px;}
+.csrf-q .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:310px minmax(310px,auto);gap:16px;margin-bottom:12px;}
+.csrf-q .cgrid .rpanel{display:flex;flex-direction:column;margin:0;border-width:2px;min-width:0;min-height:0;color:#222;}
+.csrf-q .cgrid .rhead{padding:12px 16px;line-height:1.45;}
+.csrf-q .creq{flex:1;min-height:0;overflow:auto;margin:0;padding:16px 20px;color:#222;background:#fff;font:13px/1.6 'IBM Plex Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;}
+.csrf-q .cmail{flex:1;min-height:0;overflow:auto;padding:10px 12px;font-size:13px;line-height:1.5;}
+.csrf-q .cmail p{margin:14px 0 0;}
+.csrf-q .chead{display:grid;grid-template-columns:70px minmax(0,1fr);overflow-wrap:anywhere;}
+.csrf-q .clink{color:#0866d6;text-decoration:underline;}
+.csrf-q .ctext{margin:0;padding:22px 20px;font-size:15px;line-height:1.6;}
+.csrf-q .cgrid .chk-list{padding:10px 8px;}
+.csrf-q .cgrid .chk{background:transparent;border:0;color:#222;padding:7px 10px;font-size:14px;}
+.csrf-q .cgrid .chk:hover{background:#e8f3ff;}
+.csrf-q .cookie-line{padding-left:110px;}
+.csrf-q .creq2{border-width:2px;min-height:636px;}
+.csrf-q .creq2 .rhead{padding:12px 16px;line-height:1.45;}
+@media(max-width:700px){.csrf-q .cgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}.csrf-q .creq{max-height:300px;}.csrf-q .cookie-line{padding-left:0;}.csrf-q .creq2{min-height:0;}}
 .recon-q .rtab{font:600 15px 'Inter',sans-serif;color:var(--text);background:#fff;border:2px solid transparent;border-radius:6px;padding:8px 20px;cursor:pointer;}
 .recon-q .rtab:not(.active):hover{background:#e8f3ff;}
 .recon-q .rtab.active{color:#fff;background:#0088ff;border-color:#0088ff;}
@@ -814,17 +830,17 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     <div class="su-card">
       <h2>1. Exam objectives</h2>
       <div class="pm-tools"><button class="pm-link" id="pmAll" type="button">Select all</button><button class="pm-link" id="pmNone" type="button">Clear</button></div>
-      <div class="chk-list pm-list" id="pmList"><label class="chk"><input type="checkbox"><span class="pm-name">1.0 Engagement Management</span><span class="pm-meta">44 questions · 13% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">2.0 Reconnaissance and Enumeration</span><span class="pm-meta">79 questions · 21% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">3.0 Vulnerability Discovery and Analysis</span><span class="pm-meta">59 questions · 17% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">4.0 Attacks and Exploits</span><span class="pm-meta">99 questions · 35% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">5.0 Post-exploitation and Lateral Movement</span><span class="pm-meta">57 questions · 14% of exam</span></label></div>
+      <div class="chk-list pm-list" id="pmList"><label class="chk"><input type="checkbox"><span class="pm-name">1.0 Engagement Management</span><span class="pm-meta">55 questions · 13% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">2.0 Reconnaissance and Enumeration</span><span class="pm-meta">101 questions · 21% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">3.0 Vulnerability Discovery and Analysis</span><span class="pm-meta">70 questions · 17% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">4.0 Attacks and Exploits</span><span class="pm-meta">123 questions · 35% of exam</span></label><label class="chk"><input type="checkbox"><span class="pm-name">5.0 Post-exploitation and Lateral Movement</span><span class="pm-meta">76 questions · 14% of exam</span></label></div>
       <h2 class="su-h2">2. Simulations</h2>
       <label class="chk pm-sims"><input type="checkbox" id="pmSims"><span class="pm-simtxt"><b id="pmSimsLabel">Include the 9 simulations</b><small>Performance-based questions: tables, tool matching, scripts and hands-on tasks.</small></span></label>
       <h2 class="su-h2">3. Number of questions</h2>
       <div class="pm-qty">
-        <div class="pm-qty-head"><label for="pmQty">Questions</label><b id="pmQtyVal">8</b></div>
-        <input type="range" id="pmQty" min="1" max="8" value="1">
-        <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">8</span></div>
+        <div class="pm-qty-head"><label for="pmQty">Questions</label><b id="pmQtyVal">9</b></div>
+        <input type="range" id="pmQty" min="1" max="9" value="1">
+        <div class="pm-qty-scale"><span>1</span><span id="pmQtyMax">9</span></div>
       </div>
       <label class="pm-shuffle" for="pmShuffle"><span class="pm-simtxt"><b>Shuffle questions &amp; answer choices</b></span><span class="pm-switch"><input type="checkbox" id="pmShuffle" checked=""><i></i></span></label>
-      <div class="pm-count" id="pmCount">8 of 8 selected questions</div>
+      <div class="pm-count" id="pmCount">9 of 9 selected questions</div>
       <div class="su-actions">
         <button class="btn btn-ghost su-backbtn" id="pmCancel" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg><span>Back</span></button>
         <button class="btn btn-primary su-start" id="pmStart" type="button">Start practice</button>
@@ -843,8 +859,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
     <p class="ls-sub">Hands-on performance-based questions built around the PT0-003 skills — classify the finding, pick the right tool, and choose the fix. Plus a 338-question multiple-choice bank covering all five PT0-003 exam objectives.</p>
 
     <div class="ls-stats">
-      <div class="ls-stat"><b id="pbqCount">8</b><span>PBQs</span></div>
-      <div class="ls-stat" id="mcqStat"><b id="mcqCount">338</b><span>multiple choice</span></div>
+      <div class="ls-stat"><b id="pbqCount">9</b><span>PBQs</span></div>
+      <div class="ls-stat" id="mcqStat"><b id="mcqCount">425</b><span>multiple choice</span></div>
       <div class="ls-stat"><b>165</b><span>minute timer</span></div>
       <div class="ls-stat"><b>Free</b><span>no sign-up</span></div>
     </div>
@@ -906,7 +922,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
       </div>
       <button class="examtop-row jump-btn" id="jumpBtn" type="button" title="Go to a question" aria-haspopup="dialog">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>
-        <span id="examCounterText">1 of 8</span>
+        <span id="examCounterText">9 of 9</span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
     </div>
@@ -965,7 +981,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
   <div class="wrap">
 
     <div class="brief" style="display: none;">
-      <h1 id="briefTitle">Host reassessment: does the vulnerability still exist? <span class="sev-chip">PERFORMANCE-BASED QUESTION</span></h1>
+      <h1 id="briefTitle">Change email function <span class="sev-chip">PERFORMANCE-BASED QUESTION</span></h1>
       <div class="doc-btns">
         <button class="doc-btn qread-btn" id="qreadBtn" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"></path></svg>
@@ -980,66 +996,41 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;}
           <span class="title"><span class="dot"></span>Question</span>
           <button class="qx-close" id="qreadClose" type="button">✕</button>
         </div>
-        <div class="qread-body" id="qreadBody"><p>A previous penetration test report identified a host with vulnerabilities that was successfully exploited. Management has requested that an internal member of the security team reassess the host to determine if the vulnerability still exists.</p><p><strong>Instructions — Part 1:</strong> Analyze the output and select the command to exploit the vulnerable service.</p><p><strong>Part 2:</strong> Click on each command to view its output. Select the appropriate set of commands to escalate privileges. Identify which remediation steps should be taken.</p><p>If you want to see the solution, click <strong>Show Answer</strong>. Click <strong>Hide Answer</strong> to clear the simulation and try again.</p></div>
+        <div class="qread-body" id="qreadBody"><p>A penetration tester is using a test account within an application to discover any vulnerabilities within the change email function.</p><p>During testing, the penetration tester discovers the application is vulnerable to an attack that would allow for the tester to change a user's email address while logged in. The user's account would be disabled after three unsuccessful login attempts.</p><p><strong>INSTRUCTIONS</strong></p><p><strong>Part 1:</strong> Examine the HTTP request that successfully changed the test email address and identify the type of attack that has most likely exploited the vulnerability.</p><p><strong>Part 2:</strong> Use the drop-down menus to select elements to represent the malicious HTTP request that will accomplish the desired exploit.</p><p>If you want to see the solution, click <strong>Show Answer</strong>. Click <strong>Hide Answer</strong> to clear the simulation and try again.</p></div>
       </div>
     </div>
 
-    <div id="stage"><div class="pbq-toolbar"><button class="pbq-pill" type="button" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h10M7 13h10M7 17h6"></path></svg><span>Show Question</span></button><button class="pbq-pill" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Hide Answer</span></button><button class="pbq-pill" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg><span>Reset All Answers</span></button></div><div class="pbq-split nopanel"><aside class="qpanel" aria-label="Test question"><div class="qp-head"><svg class="qp-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h10M7 13h10M7 17h6"></path></svg><h2>Test question</h2><button class="qp-close" type="button" aria-label="Close question">✕</button></div><div class="qp-body"><p>A previous penetration test report identified a host with vulnerabilities that was successfully exploited. Management has requested that an internal member of the security team reassess the host to determine if the vulnerability still exists.</p></div><div class="qp-instr"><h3>Instructions</h3><p><strong>Part 1:</strong> Analyze the output and select the command to exploit the vulnerable service.</p><p><strong>Part 2:</strong> Click on each command to view its output. Select the appropriate set of commands to escalate privileges. Identify which remediation steps should be taken.</p><p class="qp-reset">To see the solution, click <strong>Show Answer</strong>. To bring back the initial state of the simulation, click <strong>Reset All Answers</strong>.</p></div></aside><div class="pbq-main"><div class="section recon-q"><h2>Host reassessment: does the vulnerability still exist?</h2><div class="sub">Work through Part 1, then Part 2.</div><div class="rtabs"><button class="rtab active" type="button">Part 1</button><button class="rtab" type="button">Part 2</button></div><div><div class="rpanel"><div class="rhead">Reconnaissance data</div><pre class="rterm">root@attackermachine:~# nmap -sC -T4 192.168.10.2
-Starting Nmap 6.26SVN ( http://nmap.org ) at 2021-04-19 14:30 EST
-Nmap scan report for 192.168.10.2
-Host is up (0.27s latency).
-Port        State       Service
-22/tcp      open        ssh
-23/tcp      closed      telnet
-80/tcp      open        http
-111/tcp     closed      rpcbind
-445/tcp     open        samba
-3389/tcp    closed      rdp?
-Nmap done: 1 IP Address (1 host up) scanned in 5.48 seconds
+    <div id="stage"><div class="pbq-toolbar"><button class="pbq-pill" type="button" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h10M7 13h10M7 17h6"></path></svg><span>Show Question</span></button><button class="pbq-pill" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Show Answer</span></button><button class="pbq-pill" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg><span>Reset All Answers</span></button><button class="pbq-pill" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg><span>Submit</span></button></div><div class="pbq-split"><aside class="qpanel" aria-label="Test question"><div class="qp-head"><svg class="qp-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h10M7 13h10M7 17h6"></path></svg><h2>Test question</h2><button class="qp-close" type="button" aria-label="Close question">✕</button></div><div class="qp-body"><p>A penetration tester is using a test account within an application to discover any vulnerabilities within the change email function.</p><p>During testing, the penetration tester discovers the application is vulnerable to an attack that would allow for the tester to change a user's email address while logged in. The user's account would be disabled after three unsuccessful login attempts.</p></div><div class="qp-instr"><h3>Instructions</h3><p><strong>Part 1:</strong> Examine the HTTP request that successfully changed the test email address and identify the type of attack that has most likely exploited the vulnerability.</p><p><strong>Part 2:</strong> Use the drop-down menus to select elements to represent the malicious HTTP request that will accomplish the desired exploit.</p><p class="qp-reset">To see the solution, click <strong>Show Answer</strong>. To bring back the initial state of the simulation, click <strong>Reset All Answers</strong>.</p></div></aside><div class="pbq-main"><div class="section recon-q"><h2>Change email function</h2><div class="sub">Work through Part 1, then Part 2.</div><div class="rtabs"><button class="rtab active" type="button">Part 1</button><button class="rtab" type="button">Part 2</button></div><div><div class="rpanel"><div class="rhead">HTTP POST request</div><pre class="rterm" style="white-space: pre-wrap;">POST /email/change HTTP/1.1
+Host: somedomain.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 25
+Cookie: session=yxSasdas3892NJoalsdjUY321
 
-root@attackermachine:~# enum4linux -S 192.168.10.2
-user:[games] rid:[0x3f2]
-user:[nobody] rid:[0x1f5]
-user:[bind] rid:[0x4ba]
-user:[proxy] rid:[0x402]
-user:[syslog] rid:[0x4b4]
-user:[www-data] rid:[0x42a]
-user:[root] rid:[0x3e8]
-user:[news] rid:[0x3fa]
-user:[lowpriv] rid:[0x3fa]</pre></div><div class="rbox"><div class="rprompt">Which of the following commands would <strong>most</strong> likely exploit the services?</div><div class="chk-list"><label class="chk"><input type="radio" name="p1" value="medusa -h 192.168.10.2 -u admin -P 500-worst-passwords.txt -M rpcbind"><span class="otext mono">medusa -h 192.168.10.2 -u admin -P 500-worst-passwords.txt -M rpcbind</span><span class="badge"></span></label><label class="chk"><input type="radio" name="p1" value="ncrack -T5 -user lowpriv -P 500-worst-passwords.txt -p telnet -g CL=1 192.168.10.2"><span class="otext mono">ncrack -T5 -user lowpriv -P 500-worst-passwords.txt -p telnet -g CL=1 192.168.10.2</span><span class="badge"></span></label><label class="chk"><input type="radio" name="p1" value="crowbar -b rdp -s 192.168.10.2/32 -u administrator -C 500-worst-passwords.txt -n 1"><span class="otext mono">crowbar -b rdp -s 192.168.10.2/32 -u administrator -C 500-worst-passwords.txt -n 1</span><span class="badge"></span></label><label class="chk"><input type="radio" name="p1" value="hydra -l lowpriv -P 500-worst-passwords.txt -t 4 ssh://192.168.10.2:22"><span class="otext mono">hydra -l lowpriv -P 500-worst-passwords.txt -t 4 ssh://192.168.10.2:22</span><span class="badge correct">Correct</span></label></div></div></div><div class="actions"><button class="btn btn-primary" type="button">Submit</button><button class="btn btn-ghost act-show" type="button">Hide Answer</button><button class="btn btn-ghost act-reset" type="button">Reset All</button><span class="score-pill show full">4 / 4 correct</span></div><div class="analysis show"><h3>Explanation</h3><div>
-      <h3>Part 1: choosing the command to get in</h3>
+email=user@somedomain.com</pre></div><div class="rpanel"><div class="rhead">Phishing email</div><pre class="rterm" style="white-space: pre-wrap;">From:     IT Operations &lt;itops@somedomain.com&gt;
+Date:     Thursday, April 1, 2021 2:30 PM
+To:       user@somedomain.com
+Subject:  Email Address Confirmation Required!
+
+Dear User,
+
+For continued use of the company portal, it is important that we confirm your email address immediately.
+
+Please click the following link: Confirm Email
+
+IT Operations</pre></div><div class="rpanel"><div class="rhead">Phishing email interaction</div><pre class="rterm" style="white-space: pre-wrap;">After the user clicks the email link, they are redirected to a landing page where they submit a form.</pre></div><div class="rbox"><div class="rprompt">Which of the following attacks would be BEST suited to change the user's email address?</div><div class="chk-list"><label class="chk"><input type="radio" name="csrf-attack"><span class="otext">Client-side XSS</span><span class="badge"></span></label><label class="chk"><input type="radio" name="csrf-attack"><span class="otext">Cookie poisoning</span><span class="badge"></span></label><label class="chk"><input type="radio" name="csrf-attack"><span class="otext">Cross-site request forgery</span><span class="badge"></span></label><label class="chk"><input type="radio" name="csrf-attack"><span class="otext">Injection attack</span><span class="badge"></span></label><label class="chk"><input type="radio" name="csrf-attack"><span class="otext">HTTP request smuggling</span><span class="badge"></span></label></div></div></div><div class="actions"><button class="btn btn-primary" type="button">Submit</button><button class="btn btn-ghost act-show" type="button">Show Answer</button><button class="btn btn-ghost act-reset" type="button">Reset All</button><span class="score-pill"></span></div><div class="analysis"><h3>Explanation</h3><div>
+      <h3>Part 1: cross-site request forgery</h3>
       <ul>
-        <li><strong>Read the Nmap states first.</strong> Open: 22 (ssh), 80 (http), 445 (samba). Closed: 23 (telnet), 111 (rpcbind), 3389 (rdp). A brute-force tool can only work against an open service.</li>
-        <li><strong>enum4linux -S</strong> lists the accounts on the host. Names such as <code>games</code>, <code>bind</code>, <code>proxy</code>, <code>syslog</code>, <code>www-data</code>, <code>news</code> and <code>nobody</code> are system accounts that normally cannot log in. <code>root</code> and <code>lowpriv</code> are the two worth attacking, and <code>lowpriv</code> is the realistic one because it is an ordinary user.</li>
-        <li><strong>Correct: <code>hydra -l lowpriv -P 500-worst-passwords.txt -t 4 ssh://192.168.10.2:22</code>.</strong> <code>-l</code> is the single login name, <code>-P</code> the password list, <code>-t 4</code> four parallel tasks, and <code>ssh://...:22</code> the open service. Every part matches what the scans found.</li>
-        <li><strong><code>ncrack ... -p telnet</code> (wrong):</strong> aims at telnet, which is closed.</li>
-        <li><strong><code>crowbar -b rdp ... -u administrator</code> (wrong):</strong> aims at RDP, which is closed, with an account (<code>administrator</code>) that enum4linux did not list.</li>
-        <li><strong><code>medusa ... -u admin -M rpcbind</code> (wrong):</strong> aims at rpcbind, which is closed, with an account (<code>admin</code>) that was not found. rpcbind is also not a service you log in to with a password.</li>
+        <li>The request changes account data and relies only on the session cookie. There is no anti-CSRF token or password prompt.</li>
+        <li>The user clicks a link, lands on the attacker's page and submits a form. The browser sends that form to somedomain.com with the user's own cookie attached.</li>
+        <li><strong>XSS</strong> needs script injected into the trusted site. <strong>Cookie poisoning</strong> alters cookie values. <strong>Injection</strong> targets an interpreter. <strong>Request smuggling</strong> abuses disagreement between front-end and back-end servers.</li>
       </ul>
-      <h3>Part 2: reading each command's output</h3>
+      <h3>Part 2: the forged request</h3>
       <ul>
-        <li><code>find / -perm -2 -type f</code> (world-writable files): only <code>/var/tmp/session.lock</code> and <code>/var/www/html/uploads/cache.tmp</code>. Neither is a script or configuration file that root runs, so this gives no escalation path.</li>
-        <li><code>cat /etc/fstab</code>: only the root file system and swap. There is no NFS mount, so there is no <code>no_root_squash</code> option to abuse or remove.</li>
-        <li><code>find / -perm -u=s -type f</code> (SUID files): <code>mount</code>, <code>su</code>, <code>passwd</code> and <code>sudo</code> are normally SUID root. <strong><code>/bin/cp</code> is not.</strong> A SUID-root <code>cp</code> copies files as root, so any user can overwrite a protected file.</li>
-        <li><code>grep "/bin/bash" /etc/passwd</code>: only <code>root</code> and <code>lowpriv</code> have a login shell, which confirms <code>lowpriv</code> as the account in use.</li>
-        <li><code>cut -d':' -f1 /etc/passwd</code>: just the list of account names, with no escalation value.</li>
-      </ul>
-      <h3>Part 2: the escalation commands</h3>
-      <ul>
-        <li><strong>Correct set (perl, cat, echo, cp).</strong> <code>perl -le 'print crypt("password","AA")'</code> creates a password hash (<code>AA6tQYSfGxd/A</code>). The next two commands copy <code>/etc/passwd</code> to <code>/tmp</code> and append a new account <code>root2</code> with UID 0 and that hash. <code>cp /tmp/passwd /etc/passwd</code> then overwrites the real file, and it works because <code>cp</code> is SUID root. Logging in as <code>root2</code> gives root.</li>
-        <li><strong><code>openssl passwd</code> and <code>&gt;&gt; /etc/passwd</code> (wrong):</strong> the hash is valid, but <code>lowpriv</code> cannot write directly to <code>/etc/passwd</code>. The correct set avoids this by letting the SUID <code>cp</code> do the write.</li>
-        <li><strong><code>net user</code> / <code>net localgroup</code> into <code>backup.sh</code> (wrong):</strong> those are Windows commands, and writing them into a user's own file does not run anything as root.</li>
-        <li><strong><code>./ /tmp/scripts/exploithost.sh</code> (wrong):</strong> runs a script that was never shown to exist, and the command is malformed.</li>
-        <li><strong><code>netcat -e 22</code> and <code>tcpdump</code> (wrong):</strong> netcat is given a port instead of a program, and tcpdump only captures packets (and itself needs root).</li>
-      </ul>
-      <h3>Part 2: the remediations</h3>
-      <ul>
-        <li><strong>Remove the SUID bit from cp (correct):</strong> <code>chmod u-s /bin/cp</code> removes the escalation path.</li>
-        <li><strong>Strengthen the lowpriv password (correct):</strong> the way in was a guessable password found with a worst-passwords list.</li>
-        <li><strong>Remove no_root_squash from fstab (wrong):</strong> fstab shows no NFS entry.</li>
-        <li><strong>Make the backup script not world-writeable (wrong):</strong> the world-writable search found no backup script.</li>
-        <li><strong>Encrypt /etc/passwd (wrong):</strong> the file has to stay readable so the system can map user names to IDs. Password hashes belong in <code>/etc/shadow</code>.</li>
-        <li><strong>Update SSH to the latest version (wrong):</strong> the attack was a weak password, not a flaw in the SSH software.</li>
+        <li><strong>POST /email/change</strong> matches the real function.</li>
+        <li><strong>Host: somedomain.com</strong>, because the vulnerable application receives the request, not evildomain.com.</li>
+        <li><strong>The session cookie</strong> stands for the logged-in user's session. In a real attack the browser adds it; the attacker never needs to know it.</li>
+        <li><strong>email=newuser@evildomain.com</strong> sets the address to one the attacker controls.</li>
+        <li>The three-attempt lockout makes password guessing a poor choice, and CSRF needs no password.</li>
       </ul></div></div></div></div></div></div>
 
   </div>
@@ -1084,7 +1075,7 @@ user:[lowpriv] rid:[0x3fa]</pre></div><div class="rbox"><div class="rprompt">Whi
   <div id="barAd" style="flex:1;display:flex;justify-content:center;align-items:center;margin:0 24px;min-width:0;">
     <ins class="adsbygoogle" style="display:inline-block;width:728px;height:50px" data-ad-client="ca-pub-8607281786536421" data-ad-slot="8916192676" data-adsbygoogle-status="done" data-ad-status="unfilled"><div id="aswift_2_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 50px; width: 728px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_2" name="aswift_2" style="left:0;position:absolute;top:0;border:0;width:728px;height:50px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="728" height="50" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="./WGUEXAMS — PenTest+ Practice Exam_files/ads(1).html" data-google-container-id="a!3" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins>
   </div>
-  <button class="prevnext-btn" id="prevBtn" type="button" disabled="">
+  <button class="prevnext-btn" id="prevBtn" type="button">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"></path></svg>
     Previous
   </button>
@@ -1092,7 +1083,7 @@ user:[lowpriv] rid:[0x3fa]</pre></div><div class="rbox"><div class="rprompt">Whi
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"></path></svg>
     Finish Exam
   </button>
-  <button class="prevnext-btn" id="nextBtn" type="button">
+  <button class="prevnext-btn" id="nextBtn" type="button" disabled="">
     <span id="nextLabel">Next</span>
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg>
   </button>
@@ -1645,6 +1636,13 @@ let questions = [
     attack: "Cross-site request forgery",
     elements: ["GET", "POST", "PUT", "/email/change", "/change/email", "somedomain.com", "evildomain.com", "email=user@somedomain.com", "email=newuser@evildomain.com", "yxSasdas3892NJoalsdjUY321", "rfYlksjdglk3218KDklsdjgQP84", "<script>alert(1)<\/script>", "' OR 1=1 --"],
     answer: ["POST", "/email/change", "somedomain.com", "yxSasdas3892NJoalsdjUY321", "email=newuser@evildomain.com"],
+    orders: [
+      [0,1,4,8,3,11,6,7,9,10,5,2,12],
+      [0,5,10,6,12,11,8,9,1,2,7,3,4],
+      [7,2,9,5,12,11,8,1,10,4,0,6,3],
+      [8,6,10,4,5,0,7,1,2,11,12,9,3],
+      [12,11,7,8,3,4,5,6,9,0,1,10,2]
+    ],
     explain: `
       <h3>Part 1: cross-site request forgery</h3>
       <ul>
@@ -2137,7 +2135,7 @@ function bodyHotspot(q, st, stage) {
    TYPE: csrf (Q9) — attack choice + build the forged request
 ============================================================ */
 function bodyCsrf(q, st, stage) {
-  const sec = el("div", "section recon-q");
+  const sec = el("div", "section recon-q csrf-q");
   sectionHead(sec, q.title, "Work through Part 1, then Part 2.");
   const tabs = el("div", "rtabs"), wrap = el("div");
   ["Part 1", "Part 2"].forEach((label, i) => {
@@ -2158,14 +2156,29 @@ function bodyCsrf(q, st, stage) {
     if (text) { const pre = el("pre", "rterm", text); pre.style.whiteSpace = "pre-wrap"; p.appendChild(pre); }
     return p;
   }
+  function emailView(text) {
+    const box = el("div", "cmail"), cut = text.indexOf("\n\n");
+    const rich = (node, t) => t.split(/([\w.]+@[\w.]+\.com|Confirm Email$)/).forEach((part, i) => node.append(i % 2 ? el("span", "clink", part) : part));
+    const head = el("div", "chead");
+    text.slice(0, cut).split("\n").forEach(l => {
+      const k = l.indexOf(":"), v = el("span");
+      rich(v, l.slice(k + 1).trim()); head.append(el("span", null, l.slice(0, k + 1)), v);
+    });
+    box.appendChild(head);
+    text.slice(cut + 2).split("\n\n").forEach(t => { const para = el("p"); rich(para, t); box.appendChild(para); });
+    return box;
+  }
   function render() {
     [...tabs.children].forEach((b, i) => b.classList.toggle("active", i === st.tab));
     wrap.innerHTML = "";
     if (st.tab === 0) {
-      wrap.append(panel("HTTP POST request", q.request), panel("Phishing email", q.email),
-        panel("Phishing email interaction", "After the user clicks the email link, they are redirected to a landing page where they submit a form."));
-      const c = el("div", "rbox");
-      c.appendChild(el("div", "rprompt", "Which of the following attacks would be BEST suited to change the user's email address?"));
+      const grid = el("div", "cgrid");
+      const req = panel("HTTP POST Request");
+      const pre = el("pre", "creq", "Request 1\n\n" + q.request); pre.tabIndex = 0; req.appendChild(pre);
+      const mail = panel("Phishing Email"); mail.appendChild(emailView(q.email));
+      const c = panel("Which of the following attacks would be BEST suited to change the user's email address?");
+      const act = panel("Phishing Email Interaction");
+      act.appendChild(el("p", "ctext", "After the user clicks the email link, they are redirected to a landing page where they submit a form."));
       const list = el("div", "chk-list");
       q.attacks.forEach(o => {
         const l = el("label", "chk"), r = document.createElement("input"), badge = el("span", "badge");
@@ -2174,22 +2187,24 @@ function bodyCsrf(q, st, stage) {
         if (st.checked && r.checked) { const ok = o === q.attack; badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
         l.append(r, el("span", "otext", o), badge); list.appendChild(l);
       });
-      c.appendChild(list); wrap.appendChild(c);
+      c.appendChild(list);
+      grid.append(req, mail, c, act); wrap.appendChild(grid);
       return;
     }
-    const p = panel("Malicious HTTP request");
+    const p = panel("Malicious HTTP Request"); p.classList.add("creq2");
     const body = el("div"); body.style.cssText = "padding:14px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;";
     const line = () => { const d = el("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;"; body.appendChild(d); return d; };
     const pick = (i, label) => {
-      const s = makeSelect(q.elements, st.slots[i], v => { st.slots[i] = v; clear(); }, label);
-      s.style.cssText = "width:auto;max-width:100%;";
+      const s = makeSelect(q.orders[i].map(n => q.elements[n]), st.slots[i], v => { st.slots[i] = v; clear(); }, label);
+      s.options[0].textContent = "Select element";
+      s.style.cssText = "width:260px;max-width:100%;";
       if (st.checked) s.classList.add(st.slots[i] === q.answer[i] ? "correct" : "wrong");
       return s;
     };
     line().append(pick(0, "Method"), pick(1, "Path"), "HTTP/1.1");
     line().append("Host:", pick(2, "Host"));
     line().append("Content-Type: application/x-www-form-urlencoded");
-    line().append("Cookie: session=", pick(3, "Session cookie"));
+    const ck = line(); ck.className = "cookie-line"; ck.append("Cookie: session=", pick(3, "Session cookie"));
     line().append(pick(4, "Request body"));
     p.appendChild(body); wrap.appendChild(p);
   }
@@ -2792,6 +2807,8 @@ function bodyMcq(q, st, stage) {
   function doReset() { states[current] = freshState(q); renderQuestion(); }
 }
 
+/* Simulation order: old 4 first, old 9 second, the rest keep their sequence */
+questions = [3, 8, 0, 1, 2, 4, 5, 6, 7].map(i => questions[i]).concat(questions.slice(9));
 const BASE_QUESTIONS = questions.slice();
 let states = questions.map(q => freshState(q));
 let MODE = "practice";
@@ -2799,7 +2816,7 @@ const EXAM_PASS = 750;       // passing scaled score (scale 100-900)
 const SCORE_MIN = 100, SCORE_MAX = 900;
 const EXAM_MINUTES = 165;   // exam mode time limit
 const EXAM_PBQS = 5;        // PBQs per exam, always shown first
-const EXAM_ALWAYS = [3, 4, 9];   // simulation numbers in every exam; the rest are random
+const EXAM_ALWAYS = [1, 2, 5];   // simulation numbers in every exam; the rest are random
 const EXAM_MCQS = 75;       // random multiple-choice questions per exam
 
 /* ============================================================
