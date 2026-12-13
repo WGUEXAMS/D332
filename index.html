@@ -3270,17 +3270,6 @@ function renderResumeBox() {
   sv.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Saved sessions</span><b>' + used + "/" + MAX_SLOTS + "</b>";
   sv.addEventListener("click", openSaved);
   box.appendChild(sv);
-  const k = newestSlot(a); if (k < 0) return;
-  const s = a[k];
-  const wrap = el("div", "ls-resume");
-  const txt = el("div", "ls-resume-txt");
-  txt.append(el("b", null, "Resume your " + (s.mode === "exam" ? "exam" : "practice") + " session"), el("span", null, sessionLine(s)));
-  const btns = el("span", "ls-resume-btns");
-  const go = el("button", "go", "Resume"), no = el("button", "no", "Discard");
-  go.type = "button"; no.type = "button";
-  go.addEventListener("click", () => resumeSlot(k));
-  no.addEventListener("click", () => askConfirm("Discard this session?", "Your saved progress will be deleted.", "Discard", () => { clearSlot(k); renderResumeBox(); }));
-  btns.append(go, no); wrap.append(txt, btns); box.appendChild(wrap);
 }
 
 /* ---- Saved sessions page ---- */
